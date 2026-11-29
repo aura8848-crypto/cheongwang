@@ -455,28 +455,32 @@ function startMusic(){
   AC=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});
   const lim=AC.createDynamicsCompressor();lim.threshold.value=-14;lim.knee.value=10;lim.ratio.value=8;lim.attack.value=.01;lim.release.value=.4;lim.connect(AC.destination);
   master=AC.createGain();master.gain.value=0;master.connect(lim);
-  /* 꿈꾸는 어른 BGM: 따뜻한 어쿠스틱 기타 아르페지오 + 잔잔한 패드 + 심장처럼 뛰는 킥 — 감성 록발라드 느낌의 창작곡(72bpm) */
-  const verb=makeVerb(AC),wet=AC.createGain();wet.gain.value=.3;verb.connect(wet);wet.connect(master);
-  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;lp.Q.value=.3;lp.connect(master);lp.connect(verb);
+  /* 모험 BGM: 해적 영화처럼 달려가는 6/8 현악 갤럽 + 금관 스탭 + 팀파니 → 장조로 열리는 희망 (창작곡, 약 125bpm) */
+  const verb=makeVerb(AC),wet=AC.createGain();wet.gain.value=.26;verb.connect(wet);wet.connect(master);
+  const bus=AC.createGain();bus.gain.value=1;bus.connect(master);bus.connect(verb);
   const hz=m=>440*Math.pow(2,(m-69)/12),SR=AC.sampleRate;
-  const ks={};const pluck=m=>{if(ks[m])return ks[m];const f=hz(m),N=Math.round(SR/f),L=Math.floor(SR*2.6),b=AC.createBuffer(1,L,SR),d=b.getChannelData(0),r=new Float32Array(N);
-    for(let i=0;i<N;i++)r[i]=Math.random()*2-1;let p=0,prev=0;const k=.4975+.0015*Math.min(1,f/400);
-    for(let i=0;i<L;i++){const v=r[p];const nx=(v+r[(p+1)%N])*k;r[p]=nx;d[i]=v*(i<40?i/40:1);p=(p+1)%N}return ks[m]=b};
-  const gtr=(t,m,v)=>{const s=AC.createBufferSource();s.buffer=pluck(m);const g=AC.createGain();g.gain.value=v;const tone=AC.createBiquadFilter();tone.type='lowpass';tone.frequency.value=3200;s.connect(tone);tone.connect(g);g.connect(lp);s.start(t)};
-  const prog=[[48,55,60,64,67],[47,55,59,62,67],[45,52,57,60,64],[43,52,55,59,64],[41,53,57,60,65],[40,55,60,64,67],[38,53,57,60,65],[43,50,55,59,62]];
-  const BPM=72,E=60/BPM/2;let n=0,bar=0,next=AC.currentTime+.4;
-  const kick=(t,v)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(42,t+.18);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g);g.connect(master);o.start(t);o.stop(t+.4)};
-  const nb=AC.createBuffer(1,Math.floor(SR*.3),SR);{const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
-  const brush=(t,v)=>{const s=AC.createBufferSource();s.buffer=nb;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2400;bp.Q.value=.7;const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);s.connect(bp);bp.connect(g);g.connect(master);g.connect(verb);s.start(t);s.stop(t+.3)};
-  const pad=(t,c,dur,lvl)=>c.slice(1).forEach(m=>{[0,5].forEach(dt=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=hz(m+12);o.detune.value=dt;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(lvl,t+1.2);g.gain.setTargetAtTime(.0001,t+dur-.6,.5);o.connect(g);g.connect(lp);o.start(t);o.stop(t+dur+2)})});
-  const arpPat=[1,2,3,4,3,2,3,4];
-  const sched=()=>{if(!AC)return;while(next<AC.currentTime+.3){const t=next,step=n%8,sec=Math.floor(bar/8)%3,c=prog[bar%8],full=sec===1,mid=sec>=1,hum=(Math.random()-.5)*.012;
-      if(step===0){gtr(t,c[0],.5);if(bar%8===0&&window.__meteor)window.__meteor('c',.75);if(mid)pad(t,c,E*8,full?.008:.005)}
-      gtr(t+.004+hum,c[arpPat[step]]+(step===3||step===7?12:0),step%2?.2:.27);
-      if(mid){if(step===0||step===4||(full&&step===5))kick(t,full?.42:.28);if(step===2||step===6)brush(t,full?.07:.04)}
-      if(full&&step===7&&Math.random()<.35&&window.__meteor)window.__meteor(Math.random()<.5?'l':'r',.4);
-      next+=E;n++;if(step===7)bar++}};
-  sched();timers.push(setInterval(sched,80));
+  const nb=AC.createBuffer(1,Math.floor(SR*2.2),SR);{const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const str=(t,m,v,d)=>{const f=AC.createBiquadFilter();f.type='lowpass';f.Q.value=.8;f.frequency.setValueAtTime(700,t);f.frequency.linearRampToValueAtTime(2200,t+.03);f.frequency.exponentialRampToValueAtTime(900,t+d);
+    const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);f.connect(g);g.connect(bus);
+    [-6,6].forEach(dt=>{[0,12].forEach(o=>{const s=AC.createOscillator();s.type='sawtooth';s.frequency.value=hz(m+o);s.detune.value=dt;s.connect(f);s.start(t);s.stop(t+d+.05)})})};
+  const stab=(t,ch,v,d)=>{const f=AC.createBiquadFilter();f.type='lowpass';f.Q.value=1.2;f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(2600,t+.08);f.frequency.exponentialRampToValueAtTime(800,t+d);
+    const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+d);f.connect(g);g.connect(bus);
+    ch.forEach(m=>[-8,8].forEach(dt=>{const s=AC.createOscillator();s.type='sawtooth';s.frequency.value=hz(m);s.detune.value=dt;s.connect(f);s.start(t);s.stop(t+d+.05)}));window.__meteor&&window.__meteor(['c','l','r'][Math.floor(Math.random()*3)],.5)};
+  const timp=(t,m,v)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(hz(m)*1.4,t);o.frequency.exponentialRampToValueAtTime(hz(m),t+.08);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.7);o.connect(g);g.connect(bus);o.start(t);o.stop(t+.75);
+    const s=AC.createBufferSource();s.buffer=nb;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=180;const g2=AC.createGain();g2.gain.setValueAtTime(v*.5,t);g2.gain.exponentialRampToValueAtTime(.0001,t+.15);s.connect(bp);bp.connect(g2);g2.connect(bus);s.start(t);s.stop(t+.2)};
+  const swell=(t,d)=>{const s=AC.createBufferSource();s.buffer=nb;const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=5000;const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.022,t+d);g.gain.setValueAtTime(.0001,t+d+.01);s.connect(hp);hp.connect(g);g.connect(bus);s.start(t);s.stop(t+d+.05)};
+  const crash=t=>{const s=AC.createBufferSource();s.buffer=nb;const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=4000;const g=AC.createGain();g.gain.setValueAtTime(.03,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.3);s.connect(hp);hp.connect(g);g.connect(bus);s.start(t);s.stop(t+2.1)};
+  const C={Dm:[38,[62,65,69]],Bb:[34,[62,65,70]],F:[41,[60,65,69]],C:[36,[60,64,67]],Gm:[43,[62,67,70]],A:[45,[61,64,69]]};
+  const song=['Dm','Dm','Bb','Bb','F','F','C','A', 'Dm','Dm','Bb','Bb','F','F','C','C', 'F','F','C','C','Dm','Dm','Bb','C', 'F','C','Dm','Bb','F','C','F','A'];
+  const E=60/125/3*1.5*.86;const acc=[.7,.45,1,.7,.45,1];let n=0,bar=0,next=AC.currentTime+.4;
+  const sched=()=>{if(!AC)return;while(next<AC.currentTime+.3){const t=next,st=n%6,b=bar%32,[root,ch]=C[song[b]],sec=b<8?0:b<16?1:2,lift=sec===2,v=(sec?.05:.035)*acc[st];
+      str(t,root+12+(st===2||st===5?7:0)+(lift?12:0),v,E*.9);
+      if(sec>=1&&(st===0||st===3))timp(t,root,st===0?.5:.3);
+      if(sec>=1&&st===0&&(b%2===0||lift))stab(t,ch.map(m=>m+(lift?12:0)),lift?.028:.022,E*3);
+      if(lift&&st===5&&b%4===3)stab(t,ch,.02,E*1.5);
+      if(b%8===7&&st===0)swell(t,E*6);if(b%8===0&&st===0&&n>0)crash(t);
+      next+=E;n++;if(st===5)bar++}};
+  sched();timers.push(setInterval(sched,60));
   master.gain.setValueAtTime(0,AC.currentTime);master.gain.linearRampToValueAtTime(.95,AC.currentTime+4);
 }
 function stopMusic(){window.__musicOn=false;if(!AC)return;const ctx=AC,m=master;const n=ctx.currentTime;m.gain.cancelScheduledValues(n);m.gain.setValueAtTime(m.gain.value,n);m.gain.setTargetAtTime(0,n,.35);timers.forEach(clearInterval);timers=[];setTimeout(()=>{ctx.suspend().then(()=>ctx.close()).catch(()=>{})},2600);AC=null}
