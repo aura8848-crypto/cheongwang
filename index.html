@@ -436,11 +436,11 @@ const clean=()=>['pointerdown','touchend','keydown'].forEach(t=>removeEventListe
     else if(kind==='l'){x=-40+Math.random()*W*.4;y=-40+Math.random()*H*.15;a=Math.PI*(.3+Math.random()*.08)}
     else{x=W+40-Math.random()*W*.4;y=-40+Math.random()*H*.15;a=Math.PI*(.7-Math.random()*.08)}
     const sp=.12+H*.00009;
-    list.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,len:H*.2+50,w:1.1+power*.7,t:0,max:9000,p:Math.min(1,power),hue:['201,166,107','227,201,149','214,180,120'][Math.floor(Math.random()*3)],ph:Math.random()*6.28,fr:.0018+Math.random()*.0022,endY:H*(.5+Math.random()*.24),die:0})};
+    list.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,len:H*.2+50,w:.5+power*1.1,t:0,max:9000,p:Math.min(1,power),hue:['222,165,55','240,190,80','205,145,40'][Math.floor(Math.random()*3)],ph:Math.random()*6.28,fr:.0028+Math.random()*.003,endY:H*(.5+Math.random()*.24),die:0})};
   window.__meteor=add;
   /* 처음 시퀀스: 하나(아주 희미) → 둘 → 셋 → 넷, 점점 또렷하게 */
   const T=(ms,f)=>setTimeout(f,ms);
-  const seq=[[1500,[['c',.22]]],[6000,[['c',.35],['l',.3]]],[11000,[['r',.45],['c',.5],['l',.45]]],[16500,[['l',.6],['c',.7],['r',.6],['c',.65]]]];
+  const seq=[[1500,[['c',.15]]],[6000,[['c',.25],['l',.22]]],[11000,[['r',.38],['c',.42],['l',.38]]],[16500,[['l',.55],['c',.62],['r',.55],['c',.6]]]];
   seq.forEach(([ms,arr])=>T(ms,()=>arr.forEach(([k,p],i)=>T(i*1400,()=>add(k,p)))));
   /* 그 후: 음악이 꺼져 있으면 가끔 하나씩, 켜져 있으면 음악이 신호를 줌 */
   T(23000,()=>{for(let i=0;i<12;i++)T(i*650+Math.random()*500,()=>add(['l','c','r'][i%3],.45+Math.random()*.35))});
@@ -452,13 +452,13 @@ const clean=()=>['pointerdown','touchend','keydown'].forEach(t=>removeEventListe
       for(const m of list){m.t+=dt;m.x+=m.vx*dt;m.y+=m.vy*dt;
         if(!m.die&&m.y>=m.endY){m.die=m.t}
         const out=m.die?Math.max(0,1-(m.t-m.die)/320):1;if(m.die&&out<=0){m.t=m.max;continue}
-        const k=Math.min(m.t/m.max,.6),fade=(k<.25?k/.25:1)*out,tw=.45+.55*Math.pow(Math.sin(m.t*m.fr+m.ph)*.5+.5,1.4),alpha=fade*m.p*tw;
+        const k=Math.min(m.t/m.max,.6),fade=(k<.25?k/.25:1)*out,tw=.06+.94*Math.pow(Math.sin(m.t*m.fr+m.ph)*.5+.5,2.2),alpha=fade*m.p*tw;
         const n=Math.hypot(m.vx,m.vy),tx=m.x-m.vx/n*m.len,ty=m.y-m.vy/n*m.len;
-        const g=cx.createLinearGradient(m.x,m.y,tx,ty);g.addColorStop(0,`rgba(${m.hue},${.9*alpha})`);g.addColorStop(.3,`rgba(${m.hue},${.28*alpha})`);g.addColorStop(1,`rgba(${m.hue},0)`);
+        const g=cx.createLinearGradient(m.x,m.y,tx,ty);g.addColorStop(0,`rgba(${m.hue},${alpha})`);g.addColorStop(.3,`rgba(${m.hue},${.4*alpha})`);g.addColorStop(1,`rgba(${m.hue},0)`);
         cx.strokeStyle=g;cx.lineWidth=m.w;cx.lineCap='round';cx.beginPath();cx.moveTo(m.x,m.y);cx.lineTo(tx,ty);cx.stroke();
-        const r=cx.createRadialGradient(m.x,m.y,0,m.x,m.y,m.w*9);r.addColorStop(0,`rgba(246,226,180,${.9*alpha})`);r.addColorStop(.4,`rgba(${m.hue},${.35*alpha})`);r.addColorStop(1,`rgba(${m.hue},0)`);
+        const r=cx.createRadialGradient(m.x,m.y,0,m.x,m.y,m.w*9);r.addColorStop(0,`rgba(255,212,120,${alpha})`);r.addColorStop(.4,`rgba(${m.hue},${.5*alpha})`);r.addColorStop(1,`rgba(${m.hue},0)`);
         cx.fillStyle=r;cx.beginPath();cx.arc(m.x,m.y,m.w*9,0,Math.PI*2);cx.fill();
-        if(m.die){const f=1-out,fr2=m.w*(9+f*14),q=cx.createRadialGradient(m.x,m.y,0,m.x,m.y,fr2);q.addColorStop(0,`rgba(246,226,180,${.55*out*m.p})`);q.addColorStop(1,'rgba(246,226,180,0)');cx.fillStyle=q;cx.beginPath();cx.arc(m.x,m.y,fr2,0,Math.PI*2);cx.fill()}}}
+        if(m.die){const f=1-out,fr2=m.w*(9+f*14),q=cx.createRadialGradient(m.x,m.y,0,m.x,m.y,fr2);q.addColorStop(0,`rgba(255,200,100,${.6*out*m.p})`);q.addColorStop(1,'rgba(255,200,100,0)');cx.fillStyle=q;cx.beginPath();cx.arc(m.x,m.y,fr2,0,Math.PI*2);cx.fill()}}}
     requestAnimationFrame(draw)};
   requestAnimationFrame(draw);
 })();
