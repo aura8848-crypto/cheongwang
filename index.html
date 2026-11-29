@@ -462,16 +462,9 @@ function startMusic(){
     g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.022,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+3.2);o.connect(g);g.connect(verb);g.connect(master);o.start(t);o.stop(t+3.4)};
   playChord();timers.push(setInterval(playChord,8000));
   timers.push(setInterval(()=>{if(Math.random()<.45)bell()},2600));
-  master.gain.setValueAtTime(0,AC.currentTime);master.gain.linearRampToValueAtTime(.75,AC.currentTime+4);loadVO(AC);
+  master.gain.setValueAtTime(0,AC.currentTime);master.gain.linearRampToValueAtTime(.75,AC.currentTime+4);
 }
-/* 이사장 나레이션: 사운드가 켜져 있을 때 캠페인 장면에 맞춰 재생, BGM은 살짝 낮춤 */
-const VO={buf:[],ctx:null,cur:null,done:new Set()};
-async function loadVO(ctx){VO.ctx=ctx;VO.buf=[];VO.done=new Set();for(let k=1;k<=5;k++){try{const r=await fetch('audio/v'+k+'.mp3');VO.buf[k]=await ctx.decodeAudioData(await r.arrayBuffer())}catch(e){}}}
-window.__voice=k=>new Promise(res=>{const ctx=AC;if(!ctx||!window.__musicOn||VO.ctx!==ctx||!VO.buf[k]||VO.done.has(k)||document.hidden){res();return}
-  VO.done.add(k);const s=ctx.createBufferSource();s.buffer=VO.buf[k];const g=ctx.createGain();g.gain.value=1.1;s.connect(g);g.connect(ctx.destination);
-  const m=master,n=ctx.currentTime;m.gain.cancelScheduledValues(n);m.gain.setValueAtTime(m.gain.value,n);m.gain.setTargetAtTime(.28,n,.25);
-  s.onended=()=>{VO.cur=null;if(AC===ctx&&window.__musicOn)m.gain.setTargetAtTime(.75,ctx.currentTime,.9);res()};VO.cur=s;s.start(n+.15)});
-function stopMusic(){if(VO.cur){try{VO.cur.stop()}catch(e){}VO.cur=null}window.__musicOn=false;if(!AC)return;const ctx=AC,m=master;const n=ctx.currentTime;m.gain.cancelScheduledValues(n);m.gain.setValueAtTime(m.gain.value,n);m.gain.setTargetAtTime(0,n,.35);timers.forEach(clearInterval);timers=[];setTimeout(()=>{ctx.suspend().then(()=>ctx.close()).catch(()=>{})},2600);AC=null}
+function stopMusic(){window.__musicOn=false;if(!AC)return;const ctx=AC,m=master;const n=ctx.currentTime;m.gain.cancelScheduledValues(n);m.gain.setValueAtTime(m.gain.value,n);m.gain.setTargetAtTime(0,n,.35);timers.forEach(clearInterval);timers=[];setTimeout(()=>{ctx.suspend().then(()=>ctx.close()).catch(()=>{})},2600);AC=null}
 snd.addEventListener('click',()=>{const on=!snd.classList.contains('on');
   try{on?startMusic():stopMusic()}catch(e){return}
   snd.classList.toggle('on',on);snd.setAttribute('aria-pressed',on);snd.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 켜기')});
@@ -540,7 +533,7 @@ const clean=()=>['pointerdown','touchend','keydown'].forEach(t=>removeEventListe
   const cycle=async()=>{if(busy)return;busy=true;
     while(true){if(!vis||document.hidden){await wait(500);continue}
       const p=pairs[i];setR(p,-8);state(false);if(cap&&p.dataset.t){cap.style.opacity=0;setTimeout(()=>{cap.children[0].textContent=p.dataset.no;cap.children[1].textContent=p.dataset.t;cap.children[2].textContent=p.dataset.s;cap.style.opacity=1},500)}
-      const vo=window.__voice?window.__voice(i+1):Promise.resolve();await wait(3800);state(true);await reveal(p);await wait(3600);await vo;if(i===pairs.length-1&&window.__voice)await window.__voice(5);
+      await wait(3800);state(true);await reveal(p);await wait(3600);
       const n=pairs[(i+1)%pairs.length];setR(n,-8);p.classList.remove('on');n.classList.add('on');i=(i+1)%pairs.length;await wait(1400)}};
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)cycle()},{threshold:.25}).observe(film);
 })();
