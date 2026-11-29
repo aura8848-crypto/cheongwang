@@ -182,9 +182,10 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--g);outline-offset:4
 .biz{margin:22px 0 0;text-align:left;font-size:12px;line-height:1.9;color:#8a8376}.biz i{font-style:normal;margin:0 8px;opacity:.4}
 
 
-.rainbow{position:absolute;z-index:1;left:0;width:100%;top:14%;height:58%;pointer-events:none;mix-blend-mode:screen;opacity:0;animation:rb 18s ease-in-out 19s infinite}
-@keyframes rb{0%{opacity:0}30%{opacity:.24}45%{opacity:.09}60%{opacity:.2}100%{opacity:0}}
-@media(min-width:821px){.rainbow{top:6%;height:78%}}
+.rainbow{position:absolute;z-index:1;left:0;width:100%;top:0;height:47%;overflow:visible;pointer-events:none;mix-blend-mode:screen;opacity:0;transform-origin:50% 100%;filter:saturate(.85);animation:rb 24s ease-in-out 15s infinite}
+/* 멀리 지평선 뒤에서 희미하게 떠올라 → 천천히 다가오는 느낌 */
+@keyframes rb{0%{opacity:0;transform:scale(.42) translateY(4%)}18%{opacity:.14}38%{opacity:.07;transform:scale(.62) translateY(2%)}62%{opacity:.22;transform:scale(.84) translateY(1%)}82%{opacity:.16;transform:scale(1)}100%{opacity:0;transform:scale(1.06)}}
+@media(min-width:821px){.rainbow{top:0;height:46%}}
 @media(prefers-reduced-motion:reduce){.rainbow{animation:none;opacity:.1}}
 
 .film{background:#070706}
@@ -241,9 +242,9 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--g);outline-offset:4
 
 <section class="hero" id="top">
   <div class="ph"><img src="img/mudeung.jpg" alt="무등산에서 내려다본 전남광주" fetchpriority="high"></div>
-  <svg class="rainbow" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs><linearGradient id="rbf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <mask id="rbm"><rect width="1000" height="560" fill="url(#rbf)"/></mask><filter id="rbb"><feGaussianBlur stdDeviation="4"/></filter></defs>
+  <svg class="rainbow" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <defs><linearGradient id="rbf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff"/><stop offset=".9" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="rbm"><rect width="1000" height="560" fill="url(#rbf)"/></mask><filter id="rbb" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="7"/></filter></defs>
     <g mask="url(#rbm)" filter="url(#rbb)" fill="none" stroke-width="10"><path d="M60,560 A440,440 0 0 1 940,560" stroke="#a050dc"/><path d="M51,560 A449,449 0 0 1 949,560" stroke="#4a6eff"/><path d="M42,560 A458,458 0 0 1 958,560" stroke="#3cc88c"/><path d="M33,560 A467,467 0 0 1 967,560" stroke="#fae65a"/><path d="M24,560 A476,476 0 0 1 976,560" stroke="#ffa03c"/><path d="M15,560 A485,485 0 0 1 985,560" stroke="#f04646"/></g>
   </svg>
   <canvas class="stars" id="stars" aria-hidden="true"></canvas>
