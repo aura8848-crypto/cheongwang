@@ -360,6 +360,7 @@ document.querySelectorAll('.slides').forEach((sl,j)=>{
 const snd=document.getElementById('snd');let AC=null,master=null,timers=[];
 function makeVerb(ctx){const len=ctx.sampleRate*4.5,b=ctx.createBuffer(2,len,ctx.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}const v=ctx.createConvolver();v.buffer=b;return v}
 function startMusic(){
+  if(AC){AC.resume();return}
   AC=new (window.AudioContext||window.webkitAudioContext)();
   master=AC.createGain();master.gain.value=0;master.connect(AC.destination);
   const verb=makeVerb(AC),wet=AC.createGain();wet.gain.value=.55;verb.connect(wet);wet.connect(master);
@@ -383,6 +384,17 @@ snd.addEventListener('click',()=>{const on=!snd.classList.contains('on');
   try{on?startMusic():stopMusic()}catch(e){return}
   snd.classList.toggle('on',on);snd.setAttribute('aria-pressed',on);snd.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 켜기')});
 document.addEventListener('visibilitychange',()=>{if(!AC)return;document.hidden?AC.suspend():AC.resume()});
+/* 자동 재생: 먼저 바로 시도하고, 브라우저가 막으면 방문자가 화면을 처음 터치·클릭하는 순간 시작 */
+const setOn=on=>{snd.classList.toggle('on',on);snd.setAttribute('aria-pressed',on);snd.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 켜기')};
+let userOff=false;
+snd.addEventListener('click',()=>{if(!snd.classList.contains('on'))userOff=true},true);
+try{startMusic();if(AC&&AC.state==='running')setOn(true)}catch(e){}
+const firstGesture=e=>{if(userOff||e.target.closest('#snd'))return clean();
+  try{if(AC&&AC.state==='suspended'){AC.resume();setOn(true)}else if(!AC){startMusic();setOn(true)}}catch(err){}
+  clean()};
+const clean=()=>['pointerdown','touchend','keydown'].forEach(t=>removeEventListener(t,firstGesture,true));
+['pointerdown','touchend','keydown'].forEach(t=>addEventListener(t,firstGesture,true));
+
 
 const dr=document.getElementById('drawer'),mb=document.getElementById('mbtn');
 const setD=o=>{dr.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
