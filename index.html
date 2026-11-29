@@ -186,6 +186,16 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--g);outline-offset:4
 @keyframes rb{0%{opacity:0}30%{opacity:.24}45%{opacity:.09}60%{opacity:.2}100%{opacity:0}}
 @media(min-width:821px){.rainbow{top:6%;height:78%}}
 @media(prefers-reduced-motion:reduce){.rainbow{animation:none;opacity:.1}}
+
+.film{background:#070706}
+.pair{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.pair.on{opacity:1}
+.pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pair .after{filter:saturate(.95) brightness(.95)}
+.pair .before{-webkit-mask-image:radial-gradient(circle at var(--o,50% 55%),transparent var(--r,0%),#000 calc(var(--r,0%) + 6%));mask-image:radial-gradient(circle at var(--o,50% 55%),transparent var(--r,0%),#000 calc(var(--r,0%) + 6%))}
+.ba{position:absolute;z-index:3;top:clamp(70px,9vw,96px);right:clamp(20px,4vw,48px);padding:6px 12px;background:rgba(7,7,6,.55);border:1px solid rgba(238,232,220,.25);font:400 11px "Noto Sans KR";letter-spacing:.14em;color:#d8d1c4;transition:color .6s,border-color .6s}
+.ba.lit{color:#12110f;background:var(--g2);border-color:var(--g2)}
+.ba b{font-weight:500;letter-spacing:.22em}
 </style>
 </head>
 <body>
@@ -273,26 +283,42 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--g);outline-offset:4
 </section>
 
 <section class="campaign" id="campaign">
-  <div class="ph slides" id="filmSlides">
-    <img class="on" src="img/f1.jpg" alt="손전등을 들고 어둠 속을 걷는 김영성 이사장" data-cap="Scene 01 — 어둠 속에서 길을 찾다">
-    <img src="img/f2.jpg" alt="진열대 사이를 비추는 장면" loading="lazy" data-cap="Scene 02 — 숨은 인재를 비추다">
-    <img src="img/f3.jpg" alt="깨진 유리에 비친 모습" loading="lazy" data-cap="Scene 03 — 유리 너머, 지역의 오늘">
-    <img src="img/f4.jpg" alt="시청 표지판을 닦는 손" loading="lazy" data-cap="Scene 04 — 전남광주통합특별시청 앞, 다시 길을 닦다">
-    <img src="img/f6.jpg" alt="빈 경기장에 선 이사장" loading="lazy" data-cap="Scene 05 — 무대는 다시 채워진다">
+  <div class="ph film" id="film">
+    <div class="pair on" data-cap="Scene 01 — 어둠 속에서 길을 찾다 → 청년이 빛나기 시작하다" data-o="45% 56%">
+      <img class="after" src="img/class.jpg" alt="After — 환호하는 아따크루 청년들" >
+      <img class="before" src="img/f1.jpg" alt="Before — 어둠 속을 걷는 이사장" >
+    </div>
+    <div class="pair" data-cap="Scene 02 — 텅 빈 진열대 → 다시 살아난 시장" data-o="42% 56%">
+      <img class="after" src="img/mkt-b.jpg" alt="After — 다시 살아난 양동시장" loading="lazy">
+      <img class="before" src="img/f2.jpg" alt="Before — 텅 빈 진열대" loading="lazy">
+    </div>
+    <div class="pair" data-cap="Scene 03 — 먼지 쌓인 길 → 빛나는 전남광주" data-o="58% 58%">
+      <img class="after" src="img/acc-a.jpg" alt="After — 불빛이 켜진 국립아시아문화전당" loading="lazy">
+      <img class="before" src="img/f4.jpg" alt="Before — 먼지 쌓인 시청 표지판" loading="lazy">
+    </div>
+    <div class="pair" data-cap="Scene 04 — 유리 너머의 오늘 → 불 켜진 골목" data-o="64% 56%">
+      <img class="after" src="img/mkt-a.jpg" alt="After — 불 켜진 송정역시장 골목" loading="lazy">
+      <img class="before" src="img/f3.jpg" alt="Before — 유리에 비친 모습" loading="lazy">
+    </div>
+    <div class="pair" data-cap="Scene 05 — 비어 있던 무대 → 다시 채워진 무대" data-o="50% 55%">
+      <img class="after" src="img/atta-a.jpg" alt="After — 함께 모인 크리에이터들" loading="lazy">
+      <img class="before" src="img/f6.jpg" alt="Before — 비어 있는 경기장" loading="lazy">
+    </div>
+    <span class="ba"><b id="baTag">BEFORE</b> · <span id="baTxt">빛이 꺼진 지역</span></span>
     <span class="film-tag">AI CAMPAIGN FILM</span>
     <div class="film-ov">
-      <p class="pill">AI로 만든 청광 캠페인 필름</p>
+      <p class="pill">AI로 그린 어둠 → 실제 청광 현장</p>
       <p class="sm" style="margin:0 0 10px;color:var(--g2)">The Search · Starring</p>
       <p class="who"><b>김영성</b><span>청광 이사장 · AI강사영성쌤 · 유튜버 광주일번인싸영감</span></p>
-      <p class="story">어둠이 내려앉은 지역에서, 숨은 문화와 인재를 찾아 나선 한 사람의 이야기</p>
-      <p class="scene" id="sceneCap">Scene 01 — 어둠 속에서 길을 찾다</p>
+      <p class="story">빛이 꺼진 지역에 손전등을 비추면, 숨은 문화와 인재가 깨어납니다</p>
+      <p class="scene" id="sceneCap">Scene 01 — 어둠 속에서 길을 찾다 → 청년이 빛나기 시작하다</p>
     </div>
   </div>
   <div class="tx">
-    <p class="sm" style="margin:0;color:var(--g)">The Campaign</p>
+    <p class="sm" style="margin:0;color:var(--g)">The Campaign — Before → After</p>
     <div>
-      <h2 class="rv">The<br><i>Search.</i></h2>
-      <p class="d rv">어둠 속에서도 빛나는 사람이 있습니다.<br>손전등을 든 주인공은 청광 청년은광주 협동조합 이사장 김영성.<br>전남광주 곳곳에 숨은 문화와 인재, 크리에이터를 찾아 빛을 비춥니다.</p>
+      <h2 class="rv">Before<br>the <i>Light.</i></h2>
+      <p class="d rv">빛이 꺼진 곳에 손전등을 비추면, 지역이 다시 살아납니다.<br>손전등을 든 주인공은 청광 청년은광주 협동조합 이사장 김영성.<br>전남광주 곳곳에 숨은 문화와 인재, 크리에이터를 찾아 빛을 비춥니다.</p>
     </div>
     <p class="sm mute" style="margin:0">지역의 문화와 인재를 발굴하는 사람</p>
   </div>
@@ -389,7 +415,7 @@ document.querySelectorAll('.slides').forEach((sl,j)=>{
   setTimeout(()=>setInterval(()=>{
     ims[k].classList.remove('on');k=(k+1)%ims.length;ims[k].classList.add('on');
     if(cap&&ims[k].dataset.cap)swapText(cap,ims[k].dataset.cap);
-    if(sl.id==='filmSlides'&&sceneCap)swapText(sceneCap,ims[k].dataset.cap);
+    
   },reduce?7000:5200),j*1100);
 });
 
@@ -472,6 +498,25 @@ const clean=()=>['pointerdown','touchend','keydown'].forEach(t=>removeEventListe
         if(m.die){const f=1-out,fr2=m.w*(9+f*14),q=cx.createRadialGradient(m.x,m.y,0,m.x,m.y,fr2);q.addColorStop(0,`rgba(255,200,100,${.6*out*m.p})`);q.addColorStop(1,'rgba(255,200,100,0)');cx.fillStyle=q;cx.beginPath();cx.arc(m.x,m.y,fr2,0,Math.PI*2);cx.fill()}}}
     requestAnimationFrame(draw)};
   requestAnimationFrame(draw);
+})();
+
+
+/* Before → After: 손전등 불빛이 번지며 어둠(AI) 사진이 걷히고 실제 지역 사진이 드러남 */
+(()=>{const film=document.getElementById('film');if(!film)return;
+  const pairs=[...film.querySelectorAll('.pair')],tag=document.getElementById('baTag'),txt=document.getElementById('baTxt'),box=film.querySelector('.ba'),cap=document.getElementById('sceneCap');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,vis=false,busy=false;
+  pairs.forEach(p=>p.querySelector('.before').style.setProperty('--o',p.dataset.o));
+  const setR=(p,r)=>p.querySelector('.before').style.setProperty('--r',r+'%');
+  const state=lit=>{box.classList.toggle('lit',lit);tag.textContent=lit?'AFTER':'BEFORE';txt.textContent=lit?'청광이 빛을 비추면':'빛이 꺼진 지역'};
+  const reveal=p=>new Promise(res=>{if(reduce){setR(p,160);res();return}const t0=performance.now(),D=2600;
+    const step=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;setR(p,e*160);k<1?requestAnimationFrame(step):res()};requestAnimationFrame(step)});
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const cycle=async()=>{if(busy)return;busy=true;
+    while(true){if(!vis||document.hidden){await wait(500);continue}
+      const p=pairs[i];setR(p,0);state(false);if(cap)swapText(cap,p.dataset.cap);
+      await wait(3000);state(true);await reveal(p);await wait(3600);
+      const n=pairs[(i+1)%pairs.length];setR(n,0);p.classList.remove('on');n.classList.add('on');i=(i+1)%pairs.length;await wait(1400)}};
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)cycle()},{threshold:.25}).observe(film);
 })();
 
 const dr=document.getElementById('drawer'),mb=document.getElementById('mbtn');
