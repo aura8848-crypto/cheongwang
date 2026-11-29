@@ -176,6 +176,9 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--g);outline-offset:4
 .film-ov .pill{display:inline-block;margin:0 0 16px;padding:5px 12px;border-radius:999px;background:var(--g2);color:#12110f;font:500 12px/1.4 "Noto Sans KR";letter-spacing:.04em}
 .film-ov .story{margin:12px 0 0;font:400 clamp(15px,1.5vw,17px)/1.6 "Noto Sans KR";color:var(--ink)}
 .film-ov .scene{font-size:15px;opacity:.95}
+
+.stars{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+@media(max-width:820px){.hero .based{padding-right:64px}}
 </style>
 </head>
 <body>
@@ -202,11 +205,11 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--g);outline-offset:4
 
 <section class="hero" id="top">
   <div class="ph"><img src="img/mudeung.jpg" alt="무등산에서 내려다본 전남광주" fetchpriority="high"></div>
-  <span class="scroll" aria-hidden="true"></span>
+  <canvas class="stars" id="stars" aria-hidden="true"></canvas>
   <div class="tx">
     <p class="sm rv" style="margin:0 0 26px;color:var(--g2)">Collection 01 — Re:Born Local</p>
     <h1 class="rv">Local Roots,<i>Global Dreams.</i></h1>
-    <div class="row rv"><p class="kr">지역에 뿌리를, 세계에 꿈을.</p><p class="sm" style="margin:0">Based in Gwangju · Made for the World</p></div>
+    <div class="row rv"><p class="kr">지역에 뿌리를, 세계에 꿈을.</p><p class="sm based" style="margin:0">Based in Gwangju · Made for the World</p></div>
   </div>
 </section>
 
@@ -416,6 +419,38 @@ const firstGesture=e=>{if(userOff||e.target.closest('#snd'))return clean();
 const clean=()=>['pointerdown','touchend','keydown'].forEach(t=>removeEventListener(t,firstGesture,true));
 ['pointerdown','touchend','keydown'].forEach(t=>addEventListener(t,firstGesture,true));
 
+
+
+/* 히어로 별똥별: 하나 → 둘 → 셋 → 좌우에서 와장창 → 이후 가끔씩 */
+(()=>{const cv=document.getElementById('stars');if(!cv||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cx=cv.getContext('2d');let W=0,H=0,dpr=1,list=[],run=true,last=0;
+  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+  new ResizeObserver(size).observe(cv);size();
+  const add=(kind)=>{let x,y,a,sp=W*0.0011+0.55,len=W*.18+80,life=1;
+    if(kind==='c'){x=W*(.3+Math.random()*.4);y=-40;a=Math.PI/2+(Math.random()-.5)*.3;sp=.38+H*.00018;len=H*.22+60}
+    else if(kind==='l'){x=-60+Math.random()*W*.45;y=-60+Math.random()*H*.2;a=Math.PI*(.22+Math.random()*.1)}
+    else{x=W+60-Math.random()*W*.45;y=-60+Math.random()*H*.2;a=Math.PI*(.78-Math.random()*.1)}
+    list.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,len:len*(.7+Math.random()*.5),w:kind==='c'?2.2:1+Math.random()*.9,t:0,max:kind==='c'?2400:1400+Math.random()*900,hue:Math.random()<.55?'227,201,149':'238,232,220'})};
+  const T=(ms,f)=>setTimeout(f,ms);
+  T(700,()=>add('c'));
+  T(1900,()=>{add('c');T(260,()=>add('c'))});
+  T(3200,()=>{add('c');T(220,()=>add('l'));T(420,()=>add('r'))});
+  T(4500,()=>{for(let i=0;i<22;i++)T(i*70+Math.random()*90,()=>add(i%2?'l':'r'))});
+  T(7200,function loop(){const n=Math.random()<.35?2:1;for(let i=0;i<n;i++)T(i*260,()=>add(['c','l','r'][Math.floor(Math.random()*3)]));T(2600+Math.random()*3200,loop)});
+  const io2=new IntersectionObserver(e=>{run=e[0].isIntersecting},{threshold:0});io2.observe(cv);
+  const draw=(now)=>{const dt=Math.min(40,now-(last||now));last=now;
+    if(run&&!document.hidden){cx.clearRect(0,0,W,H);
+      list=list.filter(m=>m.t<m.max);
+      for(const m of list){m.t+=dt;m.x+=m.vx*dt;m.y+=m.vy*dt;
+        const k=m.t/m.max,alpha=k<.12?k/.12:Math.max(0,1-(k-.12)/.88);
+        const tx=m.x-m.vx/Math.hypot(m.vx,m.vy)*m.len,ty=m.y-m.vy/Math.hypot(m.vx,m.vy)*m.len;
+        const g=cx.createLinearGradient(m.x,m.y,tx,ty);g.addColorStop(0,`rgba(${m.hue},${.95*alpha})`);g.addColorStop(.25,`rgba(${m.hue},${.35*alpha})`);g.addColorStop(1,`rgba(${m.hue},0)`);
+        cx.strokeStyle=g;cx.lineWidth=m.w;cx.lineCap='round';cx.beginPath();cx.moveTo(m.x,m.y);cx.lineTo(tx,ty);cx.stroke();
+        const r=cx.createRadialGradient(m.x,m.y,0,m.x,m.y,m.w*6);r.addColorStop(0,`rgba(255,246,225,${alpha})`);r.addColorStop(1,'rgba(255,246,225,0)');
+        cx.fillStyle=r;cx.beginPath();cx.arc(m.x,m.y,m.w*6,0,Math.PI*2);cx.fill()}}
+    requestAnimationFrame(draw)};
+  requestAnimationFrame(draw);
+})();
 
 const dr=document.getElementById('drawer'),mb=document.getElementById('mbtn');
 const setD=o=>{dr.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
