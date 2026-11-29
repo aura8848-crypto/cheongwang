@@ -7,434 +7,351 @@
 <meta name="description" content="Local Roots, Global Dreams. AI 영상과 크리에이터로, 생기가 넘치는 전남광주. 청년은광주 협동조합(청광).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 파리·뉴욕 패션 하우스의 캠페인 룩북 — 말은 적게, 사진은 크게, 확신은 단단하게
-   IDEA: 시즌 컬렉션처럼 넘겨 보는 'COLLECTION 01 — RE:BORN LOCAL'. 지역이 모델, 청년이 디자이너
-   PICTURE: 화면을 꽉 채우는 무등산·도시·남도의 맛·수업 현장·이사장 캠페인 컷, 스크롤할 때 천천히 확대
-   COLOUR and TYPE: 매트 블랙 #0B0B0A / 아이보리 지면 #F3EEE5 / 샴페인 골드 #B8924F / Bodoni Moda 대형 마스트헤드 + Noto Serif·Sans KR
-   LAYOUT: 마스트헤드 → 풀블리드 히어로 → 매니페스토 → 룩북 그리드 → 비전 풀블리드 → 인덱스형 랩 목록 → 프로젝트 → 챌린지 → 이사장 → 문의 → 대형 엔딩 */
-:root{color-scheme:light dark;--blk:#0B0B0A;--ivo:#F3EEE5;--ivo2:#E9E2D6;--ink:#141310;--mute:#6E675C;--g:#B8924F;--g2:#D9B979;--hair:rgba(20,19,16,.16);--hairD:rgba(243,238,229,.16)}
+/* VOICE: 밤의 메종 — 말은 적게, 빛은 천천히. 신비롭고 고급스럽게
+   IDEA: 어둠 속에서 하나씩 켜지는 빛(靑光). 스크롤하면 장면이 안개 속에서 떠오른다
+   PICTURE: 풀블리드 사진 위 은은한 비네트·필름 그레인·금빛 광원, 사진은 천천히 디졸브
+   COLOUR and TYPE: 깊은 먹색 #0A0A09 · 아이보리 #EEE8DC · 샴페인 골드 #C9A66B(빛으로만) / Bodoni Moda 이탤릭 + Noto Sans KR 300
+   LAYOUT: 마스트헤드 → 히어로 → 선언 → 룩북 → 캠페인 → 랩 → 프로젝트 → 파운더 → 컨택트 → 워드마크 */
+:root{color-scheme:dark;--bg:#0A0A09;--bg2:#12110F;--ink:#EEE8DC;--mute:#8F887B;--hair:rgba(238,232,220,.12);--g:#C9A66B;--g2:#E3C995}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--ivo);color:var(--ink);font:16.5px/1.8 "Noto Sans KR",system-ui,sans-serif;font-weight:300;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 14.5px/1.9 "Noto Sans KR",system-ui,sans-serif;letter-spacing:.015em;overflow-x:clip}
+body::after{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
 img{display:block;max-width:100%}
-a{color:inherit}
-.dark{background:var(--blk);color:var(--ivo)}
-.dark .mute{color:#A49C8E}
+a{color:inherit;text-decoration:none}
+.sm{font:400 10.5px/1.7 "Noto Sans KR",sans-serif;letter-spacing:.28em;text-transform:uppercase}
 .mute{color:var(--mute)}
-.pad{padding:clamp(80px,11vw,160px) max(4.5vw,20px)}
-.wrap{max-width:1320px;margin:0 auto}
-.cap{font:500 12.5px/1.4 "Noto Sans KR",sans-serif;letter-spacing:.18em}
-.serif-it{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400}
-.rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.rv.on{opacity:1;transform:none}
-.zoom{overflow:hidden;position:relative}
-.zoom img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
-.zoom.on img{transform:scale(1)}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.zoom img{transform:none;transition:none}html{scroll-behavior:auto}}
+.it{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400}
+.sec{padding:clamp(130px,17vw,260px) max(5vw,20px)}
+.wrap{max-width:1280px;margin:0 auto}
+.rv{opacity:0;filter:blur(8px);transform:translateY(18px);transition:opacity 1.6s ease,filter 1.6s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;filter:none;transform:none}
+.ph{position:relative;overflow:hidden;background:#151412}
+.ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.78) brightness(.9)}
+.ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(10,10,9,.55))}
+.slides img{position:absolute;inset:0;opacity:0;transform:scale(1.07);transition:opacity 2.2s ease,transform 9s ease-out}
+.slides img.on{opacity:1;transform:scale(1)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;filter:none;transform:none;transition:none}.slides img{transition:opacity .01s;transform:none}body::after{animation:none}html{scroll-behavior:auto}}
 
-/* masthead */
-header.top{position:fixed;inset:0 0 auto;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px max(4.5vw,20px);color:var(--ivo);transition:background .5s,color .5s,padding .4s}
-header.top.solid{background:rgba(243,238,229,.94);backdrop-filter:blur(10px);color:var(--ink);padding-block:12px;border-bottom:1px solid var(--hair)}
-.mast{font:500 clamp(18px,2.2vw,26px)/1 "Bodoni Moda",serif;letter-spacing:.34em;padding-left:.34em;text-decoration:none;text-align:center}
-.hl{display:flex;gap:28px}.hr{display:flex;gap:28px;justify-content:flex-end}
-.hl a,.hr a,.hl button{font:500 12px/1 "Noto Sans KR",sans-serif;letter-spacing:.2em;text-decoration:none;background:none;border:0;color:inherit;cursor:pointer;padding:12px 0}
-.hl a:hover,.hr a:hover{opacity:.6}
-#mbtn{display:none}
-@media(max-width:860px){.hl a{display:none}#mbtn{display:block}.hr a:not(.keep){display:none}}
-.drawer{position:fixed;inset:0;z-index:40;background:var(--blk);color:var(--ivo);display:flex;flex-direction:column;justify-content:center;padding:0 max(6vw,24px);transform:translateY(-100%);visibility:hidden;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
-.drawer.open{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.7,0,.2,1)}
-.drawer a{font:400 clamp(30px,7vw,54px)/1.4 "Bodoni Moda",serif;text-decoration:none}
-.drawer a:hover{color:var(--g2)}
-.drawer .x{position:absolute;top:18px;right:max(4.5vw,20px);background:none;border:0;color:var(--ivo);font:500 12px "Noto Sans KR";letter-spacing:.2em;padding:12px 0;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:4px}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px max(5vw,20px);transition:background .6s,padding .6s}
+header.solid{background:linear-gradient(rgba(10,10,9,.92),rgba(10,10,9,.6));backdrop-filter:blur(8px);padding-block:14px}
+header .mast{font:400 clamp(17px,1.9vw,22px)/1 "Bodoni Moda",serif;letter-spacing:.34em;padding-left:.34em}
+header nav{display:flex;gap:28px}header nav.r{justify-content:flex-end}
+header button,header a.l{background:none;border:0;color:var(--ink);cursor:pointer;padding:12px 0;font:400 10.5px "Noto Sans KR",sans-serif;letter-spacing:.28em;opacity:.85;transition:opacity .3s}
+header button:hover,header a.l:hover{opacity:1;color:var(--g2)}
+@media(max-width:820px){header .opt{display:none}header .mast{letter-spacing:.22em;padding-left:.22em;font-size:16px}}
+.drawer{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at 30% 40%,#1b1813,#0A0A09 70%);display:flex;flex-direction:column;justify-content:center;padding:0 max(8vw,24px);opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s}
+.drawer.open{opacity:1;visibility:visible;transition:opacity .7s}
+.drawer a{font:italic 400 clamp(32px,6vw,58px)/1.35 "Bodoni Moda",serif;color:var(--ink);transition:color .3s,letter-spacing .4s}
+.drawer a:hover{color:var(--g2);letter-spacing:.02em}
+.drawer .x{position:absolute;top:22px;right:max(5vw,20px);background:none;border:0;cursor:pointer;padding:12px 0;font:400 10.5px "Noto Sans KR";letter-spacing:.28em;color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:1px solid var(--g);outline-offset:4px}
 
 /* hero */
-.hero{position:relative;height:100svh;min-height:620px;color:var(--ivo);overflow:hidden;background:var(--blk)}
-.hero .zoom{position:absolute;inset:0}
-.hero .zoom img{filter:brightness(.62) contrast(1.05) saturate(.85)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,10,.45),transparent 30%,transparent 55%,rgba(11,11,10,.85))}
-.hero-tx{position:absolute;z-index:2;left:max(4.5vw,20px);right:max(4.5vw,20px);bottom:clamp(40px,8vh,90px)}
-.season{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--hairD);padding-top:18px;margin-top:30px}
-.hero h1{font:400 clamp(52px,11vw,176px)/.92 "Bodoni Moda",serif;margin:0;letter-spacing:-.02em}
-.hero h1 i{font-style:italic;color:var(--g2)}
-.hero .kr{font:400 clamp(19px,2.2vw,26px)/1.5 "Noto Serif KR",serif;margin:22px 0 0}
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{filter:saturate(.6) brightness(.55) contrast(1.08);transform:scale(1.12);animation:drift 26s ease-out forwards}
+@keyframes drift{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 62% 38%,rgba(227,201,149,.22),transparent 45%),linear-gradient(180deg,rgba(10,10,9,.55),transparent 35%,transparent 55%,rgba(10,10,9,.95))}
+.hero .tx{position:absolute;z-index:2;inset:auto max(5vw,20px) clamp(40px,8vh,90px)}
+.hero h1{margin:0;font:400 clamp(44px,8.4vw,132px)/.98 "Bodoni Moda",serif;letter-spacing:-.015em}
+.hero h1 i{display:block;font-style:italic;color:var(--g2);padding-left:.6em}
+.hero .row{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid var(--hair)}
+.hero .kr{margin:0;font-size:15px;letter-spacing:.12em}
+.scroll{position:absolute;z-index:2;left:50%;top:clamp(110px,16vh,160px);transform:translateX(-50%);width:1px;height:70px;background:linear-gradient(transparent,var(--g2),transparent);animation:fall 3.2s ease-in-out infinite;opacity:.6}
+@keyframes fall{0%{transform:translate(-50%,-30px);opacity:0}50%{opacity:.7}100%{transform:translate(-50%,40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero .ph img{animation:none;transform:none}.scroll{animation:none}}
 
-/* manifesto */
-.manifesto{text-align:center}
-.manifesto .q{font:600 clamp(38px,6.6vw,92px)/1.22 "Noto Serif KR",serif;margin:0;letter-spacing:-.02em}
-.manifesto .q span{color:var(--g)}
-.creed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(56px,8vw,100px) auto 0;max-width:1000px;border-top:1px solid var(--hair)}
-.creed div{padding:28px 18px;border-right:1px solid var(--hair)}.creed div:last-child{border:0}
-.creed small{display:block;font:italic 400 15px "Bodoni Moda",serif;color:var(--g);margin-bottom:8px}
-.creed b{font:600 clamp(17px,1.8vw,21px)/1.5 "Noto Serif KR",serif}
-.manifesto p.body{max-width:640px;margin:44px auto 0}
-@media(max-width:640px){.creed{grid-template-columns:minmax(0,1fr)}.creed div{border-right:0;border-bottom:1px solid var(--hair)}}
+/* statement */
+.statement{text-align:center;position:relative}
+.statement::before{content:"";position:absolute;left:50%;top:38%;width:min(640px,90vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(201,166,107,.13),transparent 62%);pointer-events:none}
+.statement .q{position:relative;margin:0;font:300 clamp(28px,3.8vw,50px)/1.55 "Noto Sans KR",sans-serif;letter-spacing:-.01em}
+.statement .q em{font-style:normal;color:var(--g2)}
+.statement .b{position:relative;max-width:560px;margin:56px auto 0;color:var(--mute)}
+.statement .b i{font-family:"Bodoni Moda",serif;color:var(--ink)}
 
 /* lookbook */
-.lb-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,72px)}
-.h2{font:400 clamp(42px,6.4vw,96px)/1 "Bodoni Moda",serif;margin:0;letter-spacing:-.015em}
-.h2 i{font-style:italic}
-.dark .h2 i{color:var(--g2)}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,28px);row-gap:clamp(40px,5vw,70px)}
-.look figure{margin:0}
-.look .zoom{background:#ddd}
-.look figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:14px;align-items:baseline}
-.look figcaption b{font:600 16.5px/1.4 "Noto Serif KR",serif}
-.look figcaption span{font:italic 400 14px "Bodoni Moda",serif;color:var(--mute);white-space:nowrap}
-.look p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
-.l1{grid-column:1/span 5}.l1 .zoom{aspect-ratio:4/5}
-.l2{grid-column:7/span 6;margin-top:clamp(60px,10vw,160px)}.l2 .zoom{aspect-ratio:16/10}
-.l3{grid-column:2/span 4}.l3 .zoom{aspect-ratio:1/1}
-.l4{grid-column:7/span 6}.l4 .zoom{aspect-ratio:3/2}
-.l5{grid-column:1/span 7}.l5 .zoom{aspect-ratio:16/9}
-.l6{grid-column:8/span 5;margin-top:clamp(40px,8vw,120px)}.l6 .zoom{aspect-ratio:4/5;background:#1a1916}
-@media(max-width:760px){.grid>*{grid-column:1/-1!important;margin-top:0!important}}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:clamp(50px,6vw,80px)}
+.h2{margin:0;font:400 clamp(34px,4.4vw,64px)/1.08 "Bodoni Moda",serif}
+.h2 i{font-style:italic;color:var(--g2)}
+.book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.2vw,32px);row-gap:clamp(80px,9vw,140px)}
+.book figure{margin:0}
+.book .ph{aspect-ratio:4/5}
+.book .wide{grid-column:1/-1}.book .wide .ph{aspect-ratio:16/8}
+.book figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:18px}
+.book figcaption b{font:italic 400 19px "Bodoni Moda",serif;font-weight:400}
+.book figcaption b small{font:300 13px "Noto Sans KR";font-style:normal;color:var(--mute);margin-left:10px;letter-spacing:.04em}
+.book .cap{position:absolute;left:18px;bottom:16px;z-index:2;font:italic 400 15px "Bodoni Moda",serif;transition:opacity .8s}
+.book .low{margin-top:clamp(0px,12vw,190px)}
+@media(max-width:640px){.book{grid-template-columns:minmax(0,1fr)}.book .wide .ph{aspect-ratio:4/5}.book .low{margin-top:0}}
 
-/* vision */
-.vision{position:relative;background:var(--blk);min-height:92svh;display:grid;align-items:end;color:var(--ivo);overflow:hidden}
-.vision .zoom{position:absolute;inset:0}
-.vision .zoom img{filter:brightness(.5) saturate(.8)}
-.vision .tx{position:relative;z-index:2;padding:clamp(60px,9vw,120px) max(4.5vw,20px)}
-.vision h2{font:400 clamp(60px,13vw,210px)/.9 "Bodoni Moda",serif;margin:14px 0 0;letter-spacing:-.03em}
-.vision h2 i{color:var(--g2)}
-.vision .kr{font:400 clamp(20px,2.4vw,30px) "Noto Serif KR",serif;margin:20px 0 0}
-.vision p{max-width:560px;margin:22px 0 0;color:#D8D1C4}
+/* campaign */
+.campaign{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100svh;background:#070706}
+.campaign .ph{min-height:80svh;background:#070706}
+.campaign .ph::after{background:linear-gradient(90deg,transparent 60%,rgba(7,7,6,.9)),radial-gradient(ellipse at 40% 45%,transparent 40%,rgba(7,7,6,.6))}
+.campaign .tx{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(60px,8vw,120px) max(5vw,20px)}
+.campaign h2{margin:0;font:400 clamp(52px,7.6vw,120px)/.95 "Bodoni Moda",serif}
+.campaign h2 i{font-style:italic;color:var(--g2)}
+.campaign .scene{margin:0;font:italic 400 19px "Bodoni Moda",serif;color:var(--ink);transition:opacity .8s}
+.campaign p.d{max-width:400px;color:var(--mute);margin:30px 0 0}
+@media(max-width:820px){.campaign{grid-template-columns:minmax(0,1fr)}.campaign .ph{min-height:0;aspect-ratio:3/4}.campaign .ph::after{background:linear-gradient(180deg,transparent 60%,rgba(7,7,6,.95))}}
 
-/* index of labs */
-.index{border-top:1px solid var(--hairD);margin-top:clamp(40px,6vw,70px)}
-.row{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:30px 0;border-bottom:1px solid var(--hairD);align-items:baseline;transition:padding .4s,background .4s}
-.row:hover{padding-left:14px;background:rgba(243,238,229,.03)}
-.row .n{font:italic 400 26px "Bodoni Moda",serif;color:var(--g2)}
-.row h3{font:500 clamp(17px,1.7vw,21px)/1.3 "Bodoni Moda",serif;letter-spacing:.1em;margin:0}
-.row .t{font:400 17px/1.5 "Noto Serif KR",serif;color:var(--g2)}
-.row ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;color:#A49C8E;font-size:14.5px}
-@media(max-width:900px){.row{grid-template-columns:50px minmax(0,1fr)}.row .t,.row ul{grid-column:2}}
+/* labs */
+.labs{border-top:1px solid var(--hair)}
+.lab{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding:34px 0;border-bottom:1px solid var(--hair);align-items:baseline;transition:padding .6s,color .4s}
+.lab:hover{padding-left:16px}
+.lab:hover b{color:var(--g2)}
+.lab .n{font:italic 400 16px "Bodoni Moda",serif;color:var(--g)}
+.lab b{font:italic 400 clamp(22px,2.4vw,32px)/1.2 "Bodoni Moda",serif;transition:color .4s}
+.lab span{color:var(--mute)}
+@media(max-width:640px){.lab{grid-template-columns:minmax(0,1fr);gap:6px;padding:28px 0}}
 
 /* projects */
-.proj{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
-.proj+.proj{margin-top:clamp(70px,9vw,130px)}
-.proj.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
-.proj.rev .zoom{order:2}
-.proj .zoom{aspect-ratio:16/10}
-.proj h3{font:400 clamp(32px,4vw,54px)/1.05 "Bodoni Moda",serif;margin:14px 0 10px}
-.proj .k{font:400 19px "Noto Serif KR",serif;color:var(--g);margin:0 0 18px}
-.pulse{aspect-ratio:16/10;background:var(--blk);display:grid;place-items:center}
-.pulse svg{width:80%}
-@media(max-width:860px){.proj,.proj.rev{grid-template-columns:minmax(0,1fr)}.proj.rev .zoom{order:0}}
-
-/* challenge */
-.why{text-align:center}
-.why .h2{font-size:clamp(54px,10vw,150px)}
-.why .kr{font:400 clamp(20px,2.4vw,28px) "Noto Serif KR",serif;color:var(--g2);margin:22px 0 0}
-.why .lines{max-width:760px;margin:54px auto 0;display:grid;gap:18px;font:400 clamp(17px,1.9vw,21px)/1.7 "Noto Serif KR",serif}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;font:500 13px "Noto Sans KR";letter-spacing:.2em;text-decoration:none;border:1px solid currentColor;transition:background .3s,color .3s}
-.dark .btn:hover{background:var(--ivo);color:var(--blk)}
-.btn.fill{background:var(--blk);color:var(--ivo);border-color:var(--blk)}.btn.fill:hover{background:var(--g);border-color:var(--g)}
-.why .btn{margin-top:54px}
+.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.2vw,32px)}
+.projs figure{margin:0}
+.projs .ph{aspect-ratio:4/3}
+.projs figcaption{padding-top:20px}
+.projs figcaption b{display:block;font:400 26px/1.2 "Bodoni Moda",serif}
+.projs figcaption b i{color:var(--g2)}
+.projs figcaption p{margin:10px 0 0;color:var(--mute);max-width:440px}
+.pulse{display:grid;place-items:center;background:radial-gradient(ellipse at center,#1d1a14,#0A0A09 70%)}
+.pulse svg{width:72%;position:relative;z-index:1;filter:drop-shadow(0 0 10px rgba(227,201,149,.5))}
+.pulse path{stroke-dasharray:900;stroke-dashoffset:900;animation:beat 4.5s ease-in-out infinite}
+@keyframes beat{50%{stroke-dashoffset:0}100%{stroke-dashoffset:-900}}
+@media(max-width:640px){.projs{grid-template-columns:minmax(0,1fr);row-gap:70px}}
+@media(prefers-reduced-motion:reduce){.pulse path{animation:none;stroke-dashoffset:0}}
 
 /* founder */
-.founder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px)}
-.f-imgs{display:block}
-.f-imgs .a{aspect-ratio:2/3;background:#111}
-.film-note{margin:14px 0 0;font:italic 400 15px 'Bodoni Moda',serif;color:var(--mute)}
-.f-imgs .zoom{background:#ccc}
-.fname{font:600 clamp(40px,5vw,64px)/1 "Noto Serif KR",serif;margin:14px 0 8px}
-.ftitle{font:italic 400 20px "Bodoni Moda",serif;color:var(--g);margin:0 0 34px}
-.cv{list-style:none;padding:0;margin:0;border-top:1px solid var(--hair)}
-.cv li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid var(--hair);font-size:15.5px}
-.cv li span{font:italic 400 15px "Bodoni Moda",serif;color:var(--g)}
-.honor{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center;margin-top:34px;padding:20px;background:var(--ivo2)}
-.honor .zoom{aspect-ratio:3/4}
-.honor b{font:600 16px/1.5 "Noto Serif KR",serif;display:block}
-.honor p{margin:6px 0 0;font-size:14px;color:var(--mute)}
-@media(max-width:860px){.founder{grid-template-columns:minmax(0,1fr)}}
-
-/* brand language */
-.msgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair)}
-.msg{padding:34px 22px 30px;border-right:1px solid var(--hair)}
-.msg:last-child{border-right:0}
-.msg b{display:block;font:400 clamp(22px,2.2vw,30px)/1.2 "Bodoni Moda",serif;margin:12px 0 10px}
-.msg b i{color:var(--g)}
-.msg span{font:400 15.5px/1.6 "Noto Serif KR",serif}
-@media(max-width:900px){.msgs{grid-template-columns:repeat(2,minmax(0,1fr))}.msg{border-bottom:1px solid var(--hair)}.msg:nth-child(2){border-right:0}}
-@media(max-width:520px){.msgs{grid-template-columns:minmax(0,1fr)}.msg{border-right:0}}
+.founder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:start}
+.founder .name{margin:0;font:400 clamp(40px,5vw,72px)/1 "Bodoni Moda",serif}
+.founder .name i{color:var(--g2)}
+.founder .ko{margin:16px 0 0;color:var(--mute)}
+.cv{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.cv li{padding:16px 0;border-bottom:1px solid var(--hair)}
+.honor{display:flex;gap:22px;align-items:center;margin-top:44px}
+.honor .ph{width:86px;flex:none;aspect-ratio:3/4}
+@media(max-width:820px){.founder{grid-template-columns:minmax(0,1fr)}}
 
 /* contact */
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px)}
-.topics{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;padding:0;list-style:none}
-.topics li{border:1px solid var(--hairD);padding:6px 16px;font-size:14px}
-.way{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid var(--hairD)}
-.way:first-child{border-top:1px solid var(--hairD)}
-.way .lb{width:8.5em;font:500 11.5px "Noto Sans KR";letter-spacing:.2em;color:var(--g2)}
-.way .vl{flex:1;font:400 clamp(18px,2vw,24px) "Bodoni Moda",serif;text-decoration:none;overflow-wrap:anywhere}
-.way .vl:hover{color:var(--g2)}
-.way button{min-height:44px;padding:0 18px;background:none;border:1px solid var(--hairD);color:var(--ivo);font:inherit;font-size:13px;cursor:pointer}
-.way button:hover{border-color:var(--g2)}
-.contact .btn{margin-top:34px}
-@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.way{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid var(--hair)}
+.way:first-child{border-top:1px solid var(--hair)}
+.way .v{flex:1;text-align:right;font:italic 400 clamp(18px,2vw,23px) "Bodoni Moda",serif;overflow-wrap:anywhere}
+.way a.v:hover{color:var(--g2)}
+.way button{background:none;border:1px solid var(--hair);color:var(--ink);min-height:40px;padding:0 14px;cursor:pointer;font:400 10px "Noto Sans KR";letter-spacing:.24em}
+.way button:hover{border-color:var(--g)}
+@media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
 
-/* ending */
-.ending{text-align:center;overflow:hidden;padding-bottom:40px}
-.ending .emb{width:70px;margin:0 auto 34px}
-.big{font:400 clamp(36px,10.2vw,196px)/.9 "Bodoni Moda",serif;letter-spacing:.02em;margin:0;white-space:nowrap}
-.ending .sl{font:italic 400 clamp(22px,2.8vw,34px) "Bodoni Moda",serif;margin:30px 0 6px}
-.ending .shine{font:600 clamp(19px,2.2vw,25px) "Noto Serif KR",serif;color:var(--g);margin:30px 0 0}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 30px;margin-top:80px;padding-top:24px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--mute);text-align:left}
-.credits{margin-top:18px;font-size:11.5px;line-height:1.7;color:#8f887c;text-align:left}
-.credits a{color:inherit}
-.slides img{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease,transform 7s ease-out!important;transform:scale(1.1)!important}
-.slides img.on{opacity:1;transform:scale(1)!important}
-.dots{position:absolute;z-index:2;left:16px;bottom:14px;display:flex;gap:6px}
-.dots i{width:22px;height:2px;background:rgba(255,255,255,.45);transition:background .4s}
-.dots i.on{background:#fff}
-.slcap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:44px 16px 30px;background:linear-gradient(transparent,rgba(11,11,10,.75));color:#F3EEE5;font:500 14px/1.4 "Noto Serif KR",serif}
-@media(max-width:600px){.mast{letter-spacing:.2em;padding-left:.2em;font-size:17px}.hl a,.hr a,.hl button{letter-spacing:.14em}header.top{gap:8px}}
+/* end */
+.end{position:relative;padding:clamp(120px,14vw,220px) max(5vw,20px) 34px;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,rgba(201,166,107,.12),transparent 55%)}
+.end .emb{width:64px;height:64px;margin:0 auto 44px;color:var(--ink)}
+.end .big{margin:0;font:400 clamp(40px,11vw,200px)/.9 "Bodoni Moda",serif;letter-spacing:.04em;white-space:nowrap;background:linear-gradient(100deg,#8f887b 20%,#EEE8DC 45%,#E3C995 50%,#EEE8DC 55%,#8f887b 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite}
+@keyframes sheen{0%{background-position:100% 0}100%{background-position:-50% 0}}
+@media(prefers-reduced-motion:reduce){.end .big{animation:none;background-position:50% 0}}
+.end .sl{margin:30px 0 4px;font:italic 400 clamp(19px,2.2vw,26px) "Bodoni Moda",serif}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 28px;margin-top:120px;padding-top:24px;border-top:1px solid var(--hair);text-align:left}
+.credits{margin:16px 0 0;font-size:11px;color:#6d675d;text-align:left}
+.credits a{text-decoration:underline}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="sprout" viewBox="-104 -104 208 208">
-    <circle r="92" fill="none" stroke="currentColor" stroke-width="3"/>
-    <circle r="80" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
-    <path d="M0,52 L0,-8" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <path d="M0,-6 C-6,-44 -40,-58 -58,-46 C-50,-18 -22,-4 0,-6 Z" fill="#B8924F"/>
+    <circle r="92" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <circle r="80" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+    <path d="M0,52 L0,-8" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M0,-6 C-6,-44 -40,-58 -58,-46 C-50,-18 -22,-4 0,-6 Z" fill="#C9A66B"/>
     <path d="M0,4 C8,-30 40,-44 56,-32 C48,-6 22,8 0,4 Z" fill="currentColor"/>
-    <path d="M-30,52 L30,52" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M-30,52 L30,52" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
   </symbol>
 </svg>
 
-<header class="top" id="top-bar">
-  <div class="hl"><button id="mbtn" type="button" aria-expanded="false">MENU</button><a href="#collection">COLLECTION</a><a href="#region">REGION</a><a href="#labs">LABS</a></div>
-  <a class="mast" href="#hero">CHEONGWANG</a>
-  <div class="hr"><a href="#founder">FOUNDER</a><a class="keep" href="#contact">CONTACT</a></div>
+<header id="bar">
+  <nav><button type="button" id="mbtn" aria-expanded="false">MENU</button><a class="l opt" href="#lookbook">COLLECTION</a></nav>
+  <a class="mast" href="#top" aria-label="청광 처음으로">CHEONGWANG</a>
+  <nav class="r"><a class="l opt" href="#founder">FOUNDER</a><a class="l" href="#contact">CONTACT</a></nav>
 </header>
 <nav class="drawer" id="drawer" aria-label="전체 메뉴">
   <button class="x" id="mclose" type="button">CLOSE</button>
-  <a href="#collection">Collection</a><a href="#region">Region</a><a href="#vision">Re:Born Local</a><a href="#labs">Labs</a><a href="#projects">Projects</a><a href="#founder">Founder</a><a href="#contact">Contact</a>
+  <a href="#lookbook">Collection</a><a href="#campaign">The Search</a><a href="#labs">Labs</a><a href="#projects">Projects</a><a href="#founder">Founder</a><a href="#contact">Contact</a>
 </nav>
 
-<section class="hero" id="hero">
-  <div class="zoom on"><img src="img/mudeung.jpg" alt="무등산에서 내려다본 전남광주" fetchpriority="high"></div>
-  <div class="hero-tx">
-    <p class="cap rv" style="margin:0 0 22px">BASED IN GWANGJU, MADE FOR THE WORLD.</p>
-    <h1 class="rv">Local Roots,<br><i>Global Dreams.</i></h1>
-    <p class="kr rv">지역에 뿌리를, 세계에 꿈을.</p>
-    <div class="season rv"><span class="cap">COLLECTION 01 — RE:BORN LOCAL</span><span class="cap">AI FILM &amp; CREATOR COOPERATIVE</span><span class="cap">JEONNAM · GWANGJU · KOREA</span></div>
+<section class="hero" id="top">
+  <div class="ph"><img src="img/mudeung.jpg" alt="무등산에서 내려다본 전남광주" fetchpriority="high"></div>
+  <span class="scroll" aria-hidden="true"></span>
+  <div class="tx">
+    <p class="sm rv" style="margin:0 0 26px;color:var(--g2)">Collection 01 — Re:Born Local</p>
+    <h1 class="rv">Local Roots,<i>Global Dreams.</i></h1>
+    <div class="row rv"><p class="kr">지역에 뿌리를, 세계에 꿈을.</p><p class="sm" style="margin:0">Based in Gwangju · Made for the World</p></div>
   </div>
 </section>
 
-<section class="pad manifesto" id="collection">
+<section class="sec statement">
   <div class="wrap">
-    <p class="cap mute rv" style="margin:0 0 34px">THE PHILOSOPHY</p>
-    <p class="q rv">청년이 빛나면,<br><span>광주가 빛난다.</span></p>
-    <div class="creed">
-      <div class="rv"><small>the tool</small><b>AI는 수단이고,</b></div>
-      <div class="rv"><small>the hero</small><b>크리에이터는 주인공이며,</b></div>
-      <div class="rv"><small>the purpose</small><b>지역의 부활은 목적이다.</b></div>
-    </div>
-    <p class="body mute rv">청광(청년은광주 협동조합)은 단순히 AI 영상을 제작하거나 크리에이터를 교육하는 기업이 아닙니다. 전남광주가 가진 문화, 예술, 역사, 관광, 자연환경, 농수산물, 인적자원에 AI 기술과 청년의 창의성을 결합해 새로운 가치를 만들어가는 크리에이티브 공동체입니다.</p>
+    <p class="sm rv" style="margin:0 0 50px;color:var(--g)">The Philosophy</p>
+    <p class="q rv">청년이 빛나면,<br><em>광주가 빛난다.</em></p>
+    <p class="b rv"><i>AI</i>는 수단이고, <i>크리에이터</i>는 주인공이며,<br>지역의 부활은 목적입니다.</p>
   </div>
 </section>
 
-<section class="pad" id="region" style="padding-top:0">
+<section class="sec" id="lookbook" style="padding-top:0">
   <div class="wrap">
-    <div class="lb-head">
-      <h2 class="h2 rv">Hidden Gems.<br><i>Infinite Possibilities.</i></h2>
-      <div class="rv" style="max-width:380px"><p class="cap" style="margin:0 0 10px;color:var(--g)">03 / OUR REGION</p><p style="margin:0" class="mute">숨겨진 지역의 보석, 무한한 가능성. 해외 여행자와 디자이너가 처음 발견하는 눈으로 전남광주를 다시 봅니다.</p></div>
-    </div>
-    <div class="grid">
-      <div class="look l1 rv"><figure><div class="zoom slides" id="mudSlides" aria-label="무등산과 광주천 사진 4장이 차례로 바뀝니다">
+    <div class="head"><h2 class="h2 rv">Hidden Gems,<br><i>Infinite Possibilities.</i></h2><span class="sm mute rv">The Region</span></div>
+    <div class="book">
+      <figure class="rv"><div class="ph slides">
         <img class="on" src="img/mud-a.jpg" alt="눈 덮인 무등산 주상절리">
         <img src="img/mud-b.jpg" alt="상고대가 핀 무등산 서석대" loading="lazy">
-        <img src="img/mud-c.jpg" alt="밤의 광주천 등불 축제" loading="lazy">
-        <img src="img/mud-d.jpg" alt="억새 물결 속 무등산 능선을 오르는 사람들" loading="lazy">
-        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-      </div><figcaption><b>무등산 · 광주천</b><span>Look 01 — Nature</span></figcaption><p>사계절 다른 얼굴로, 도시 한가운데서 매일 마주하는 산과 물</p></figure></div>
-      <div class="look l2 rv"><figure><div class="zoom slides" aria-label="국립아시아문화전당 사진 3장이 차례로 바뀝니다">
-        <img class="on" src="img/acc-a.jpg" alt="저녁 불빛이 켜진 국립아시아문화전당 전경">
-        <img src="img/acc-b.jpg" alt="국립아시아문화전당 전시관 내부" loading="lazy">
-        <img src="img/acc-c.jpg" alt="국립아시아문화전당 광장의 주말 마켓" loading="lazy">
-        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-      </div><figcaption><b>국립아시아문화전당</b><span>Look 02 — Art &amp; Culture</span></figcaption><p>광주의 문화예술과 역사, 전시와 사람이 모이는 광장</p></figure></div>
-      <div class="look l3 rv"><figure><div class="zoom slides" aria-label="남도 음식 사진 5장이 차례로 바뀝니다">
+        <img src="img/mud-c.jpg" alt="밤의 광주천 등불" loading="lazy">
+        <img src="img/mud-d.jpg" alt="억새 물결 속 무등산 능선" loading="lazy">
+      </div><figcaption><b>Nature <small>무등산 · 광주천</small></b><span class="sm mute">Look 01</span></figcaption></figure>
+      <figure class="rv low"><div class="ph slides">
+        <img class="on" src="img/acc-a.jpg" alt="저녁 불빛이 켜진 국립아시아문화전당">
+        <img src="img/acc-b.jpg" alt="국립아시아문화전당 전시관" loading="lazy">
+        <img src="img/acc-c.jpg" alt="문화전당 광장의 주말 마켓" loading="lazy">
+      </div><figcaption><b>Culture <small>국립아시아문화전당</small></b><span class="sm mute">Look 02</span></figcaption></figure>
+      <figure class="wide rv"><div class="ph slides">
+        <img class="on" src="img/atta-a.jpg" alt="AI BOOTCAMP 아따크루 단체 사진">
+        <img src="img/atta-c.jpg" alt="AI 영상 실습 현장" loading="lazy">
+        <img src="img/class.jpg" alt="환호하는 수업 현장" loading="lazy">
+      </div><figcaption><b>Youth <small>청년 · AI · 크리에이터</small></b><span class="sm mute">Look 03</span></figcaption></figure>
+      <figure class="rv"><div class="ph slides">
         <img class="on" src="img/food-a.jpg" alt="남도 배추김치">
-        <img src="img/food-b.jpg" alt="여수 돌산 갓김치" loading="lazy">
-        <img src="img/food-c.jpg" alt="홍어삼합 한 상" loading="lazy">
-        <img src="img/food-d.jpg" alt="광주 송정 떡갈비" loading="lazy">
-        <img src="img/food-e.jpg" alt="광주 육전" loading="lazy">
-        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-      </div><figcaption><b>남도의 맛</b><span>Look 03 — Local Food</span></figcaption><p>김치, 갓김치, 홍어삼합, 떡갈비, 육전 — 전남광주의 손맛</p></figure></div>
-      <div class="look l4 rv"><figure><div class="zoom"><img src="img/city.jpg" alt="산자락 아래 펼쳐진 광주 시가지" loading="lazy"></div><figcaption><b>도시의 결</b><span>Look 04 — City</span></figcaption><p>골목상권과 사람, 매일의 풍경</p></figure></div>
-      <div class="look l5 rv"><figure><div class="zoom"><img src="img/class.jpg" alt="AI 영상 수업 현장에서 환호하는 청년 크리에이터들" loading="lazy"></div><figcaption><b>청년 · AI · 크리에이터</b><span>Look 05 — Youth &amp; Tech</span></figcaption><p>지금, 전남광주의 청년들이 만들고 있는 것</p></figure></div>
-      <div class="look l6 rv"><figure><div class="zoom slides" aria-label="광주의 전통시장과 대표 음식 사진 5장이 차례로 바뀝니다">
-        <img class="on" src="img/mkt-a.jpg" alt="불빛이 켜진 1913 송정역시장 골목" data-cap="1913 송정역시장 · 시장 골목의 밤">
-        <img src="img/mkt-b.jpg" alt="양동시장 통닭을 튀기는 가마솥" loading="lazy" data-cap="양동시장 · 가마솥 양동통닭">
-        <img src="img/mkt-c.jpg" alt="대인시장 국밥거리 입구" loading="lazy" data-cap="대인시장 · 국밥거리">
-        <img src="img/mkt-d.jpg" alt="막걸리와 함께 차린 국밥과 순대 한 상" loading="lazy" data-cap="시장 국밥 · 순대와 막걸리 한 상">
-        <img src="img/mkt-e.jpg" alt="말바우시장 입구와 노점 파라솔" loading="lazy" data-cap="말바우시장 · 광주의 오일장">
-        <span class="slcap">1913 송정역시장 · 시장 골목의 밤</span>
-        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-      </div><figcaption><b>광주의 전통시장</b><span>Look 06 — Heritage</span></figcaption><p>송정역시장, 양동시장, 대인시장, 말바우시장 — 시장마다 다른 맛과 이야기</p></figure></div>
+        <img src="img/food-b.jpg" alt="갓김치" loading="lazy">
+        <img src="img/food-c.jpg" alt="홍어삼합" loading="lazy">
+        <img src="img/food-d.jpg" alt="떡갈비" loading="lazy">
+        <img src="img/food-e.jpg" alt="육전" loading="lazy">
+      </div><figcaption><b>Taste <small>남도의 맛</small></b><span class="sm mute">Look 04</span></figcaption></figure>
+      <figure class="rv low"><div class="ph slides">
+        <img class="on" src="img/mkt-a.jpg" alt="1913 송정역시장" data-cap="1913 송정역시장">
+        <img src="img/mkt-b.jpg" alt="양동시장 통닭" loading="lazy" data-cap="양동시장 · 양동통닭">
+        <img src="img/mkt-c.jpg" alt="대인시장 국밥거리" loading="lazy" data-cap="대인시장 · 국밥거리">
+        <img src="img/mkt-d.jpg" alt="시장 국밥 한 상" loading="lazy" data-cap="시장 국밥 한 상">
+        <img src="img/mkt-e.jpg" alt="말바우시장" loading="lazy" data-cap="말바우시장">
+        <span class="cap">1913 송정역시장</span>
+      </div><figcaption><b>Heritage <small>광주의 전통시장</small></b><span class="sm mute">Look 05</span></figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="vision" id="vision">
-  <div class="zoom"><img src="img/city.jpg" alt="" loading="lazy"></div>
+<section class="campaign" id="campaign">
+  <div class="ph slides" id="filmSlides">
+    <img class="on" src="img/f1.jpg" alt="손전등을 들고 어둠 속을 걷는 김영성 이사장" data-cap="Scene 01 — 어둠 속에서 길을 찾다">
+    <img src="img/f2.jpg" alt="진열대 사이를 비추는 장면" loading="lazy" data-cap="Scene 02 — 숨은 인재를 비추다">
+    <img src="img/f3.jpg" alt="깨진 유리에 비친 모습" loading="lazy" data-cap="Scene 03 — 유리 너머, 지역의 오늘">
+    <img src="img/f4.jpg" alt="시청 표지판을 닦는 손" loading="lazy" data-cap="Scene 04 — 다시, 길을 닦다">
+    <img src="img/f6.jpg" alt="빈 경기장에 선 이사장" loading="lazy" data-cap="Scene 05 — 무대는 다시 채워진다">
+  </div>
   <div class="tx">
-    <p class="cap rv" style="margin:0">01 / OUR VISION — THE MOVEMENT</p>
-    <h2 class="rv">Re:Born<br><i class="serif-it">Local.</i></h2>
-    <p class="kr rv">지역에 다시, 심장이 뛴다.</p>
-    <p class="rv">청광은 지역의 숨겨진 가능성을 발견하고 AI와 콘텐츠를 통해 새로운 생명력을 불어넣습니다. 지역자원을 발굴하고, 청년을 성장시키며, 새로운 창업과 비즈니스 기회를 만들어가는 지역 심폐소생 프로젝트를 추진합니다.</p>
+    <p class="sm" style="margin:0;color:var(--g)">The Campaign</p>
+    <div>
+      <h2 class="rv">The<br><i>Search.</i></h2>
+      <p class="d rv">어둠 속에서도 빛나는 사람이 있습니다.<br>전남광주 곳곳에 숨은 인재와 크리에이터를 찾아, 빛을 비춥니다.</p>
+    </div>
+    <p class="scene" id="sceneCap">Scene 01 — 어둠 속에서 길을 찾다</p>
   </div>
 </section>
 
-<section class="pad dark" id="labs">
+<section class="sec" id="labs">
   <div class="wrap">
-    <p class="cap rv" style="color:var(--g2);margin:0 0 22px">02 / WHAT WE DO</p>
-    <h2 class="h2 rv">Create the <i>Future.</i></h2>
-    <p class="rv" style="font:400 clamp(19px,2vw,24px) 'Noto Serif KR',serif;margin:18px 0 0;color:#D8D1C4">콘텐츠로 미래를 창조하다.</p>
-    <div class="index">
-      <div class="row rv"><span class="n">01</span><h3>CHEONGWANG AI STUDIO</h3><span class="t">기술로 상상을 현실로.</span><ul><li>AI 영상 제작</li><li>기업·기관 홍보영상</li><li>시네마틱 콘텐츠</li><li>숏폼·롱폼</li><li>지역 스토리텔링</li></ul></div>
-      <div class="row rv"><span class="n">02</span><h3>CHEONGWANG CREATOR LAB</h3><span class="t">청년의 가능성을 경쟁력으로.</span><ul><li>크리에이터 발굴·양성</li><li>AI 영상 교육</li><li>퍼스널 브랜딩</li><li>SNS 콘텐츠 교육</li><li>K-크리에이터 아따크루</li><li>크리에이터 100명 양성</li></ul></div>
-      <div class="row rv"><span class="n">03</span><h3>CHEONGWANG LOCAL LAB</h3><span class="t">지역의 자원을 세계의 콘텐츠로.</span><ul><li>지역자원 발굴</li><li>로컬 브랜드 개발</li><li>지역 관광 콘텐츠</li><li>농수산물 마케팅</li><li>소상공인 브랜딩</li><li>문화예술 콘텐츠</li></ul></div>
-      <div class="row rv"><span class="n">04</span><h3>CHEONGWANG STARTUP LAB</h3><span class="t">청년의 상상을 비즈니스로.</span><ul><li>청년 창업 지원</li><li>콘텐츠 비즈니스 발굴</li><li>AI 기반 창업 교육</li><li>스타트업 네트워킹</li><li>지역 기업과 청년의 연결</li></ul></div>
-      <div class="row rv"><span class="n">05</span><h3>CHEONGWANG GLOBAL</h3><span class="t">지역에서 세계로.</span><ul><li>해외 크리에이터 교류</li><li>글로벌 콘텐츠 제작</li><li>해외시장 홍보</li><li>지역 브랜드의 글로벌 진출</li></ul></div>
+    <div class="head"><h2 class="h2 rv">Create the <i>Future.</i></h2><span class="sm mute rv">What We Do</span></div>
+    <div class="labs">
+      <div class="lab rv"><span class="n">i.</span><b>AI Studio</b><span>AI 영상 · 기업·기관 홍보영상 · 숏폼·롱폼 · 지역 스토리텔링</span></div>
+      <div class="lab rv"><span class="n">ii.</span><b>Creator Lab</b><span>크리에이터 발굴·양성 · AI 영상 교육 · 퍼스널 브랜딩</span></div>
+      <div class="lab rv"><span class="n">iii.</span><b>Local Lab</b><span>지역자원 발굴 · 로컬 브랜드 · 농수산물·소상공인 콘텐츠</span></div>
+      <div class="lab rv"><span class="n">iv.</span><b>Startup Lab</b><span>청년 창업 · 콘텐츠 비즈니스 · 지역 기업과 청년의 연결</span></div>
+      <div class="lab rv"><span class="n">v.</span><b>Global</b><span>해외 크리에이터 교류 · 글로벌 콘텐츠 · 지역 브랜드의 세계 진출</span></div>
     </div>
   </div>
 </section>
 
-<section class="pad" id="projects">
+<section class="sec" id="projects" style="padding-top:0">
   <div class="wrap">
-    <p class="cap mute rv" style="margin:0 0 22px">05 / SIGNATURE PROJECTS</p>
-    <h2 class="h2 rv" style="margin-bottom:clamp(50px,7vw,90px)">From Local <i>to Global.</i></h2>
-    <article class="proj">
-      <div class="zoom slides rv" aria-label="아따크루 교육 현장 사진 4장이 차례로 바뀝니다">
-        <img class="on" src="img/atta-a.jpg" alt="AI BOOTCAMP 현수막 앞에서 함께한 아따크루 크리에이터들" data-cap="AI BOOTCAMP · 함께 성장하는 아따크루">
-        <img src="img/atta-b.jpg" alt="아따크루 교육 오리엔테이션 강의" loading="lazy" data-cap="아따크루 2기 · 교육 오리엔테이션">
-        <img src="img/atta-c.jpg" alt="AI 영상 실습실에서 수업을 듣는 청년들" loading="lazy" data-cap="아따크루 2기 · AI 영상 실습 현장">
-        <img src="img/class.jpg" alt="수업 중 환호하는 아따크루 수강생들" loading="lazy" data-cap="아따크루 · 에너지 넘치는 수업 현장">
-        <span class="slcap">AI BOOTCAMP · 함께 성장하는 아따크루</span>
-        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-      </div>
-      <div class="rv"><span class="cap" style="color:var(--g)">PROJECT 01</span><h3>K-Creator<br><i class="serif-it">Atta Crew.</i></h3><p class="k">K-크리에이터 아따크루</p><p class="mute">청년들의 가능성을 발견하고 AI 영상, 콘텐츠 기획, 영상 제작, 퍼스널 브랜딩을 교육하는 크리에이터 양성 프로젝트입니다. 지금 2기 크리에이터들이 함께하고 있습니다.</p></div>
-    </article>
-    <article class="proj rev">
-      <div class="pulse rv"><svg viewBox="0 0 640 220" aria-hidden="true"><path d="M0,110 L230,110 L250,110 L268,50 L290,175 L312,20 L334,155 L352,110 L640,110" fill="none" stroke="#D9B979" stroke-width="3" stroke-linejoin="round"/><text x="320" y="210" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="20" letter-spacing="10" fill="#F3EEE5">RE:BORN LOCAL</text></svg></div>
-      <div class="rv"><span class="cap" style="color:var(--g)">PROJECT 02</span><h3>Re:Born Local<br><i class="serif-it">Project.</i></h3><p class="k">AI와 크리에이터를 활용한 지역 심폐소생 프로젝트</p><p class="mute">지역의 숨겨진 자원을 발굴하고 새로운 콘텐츠와 비즈니스로 재탄생시키는 청광의 대표 프로젝트로 발전시켜 갑니다.</p></div>
-    </article>
-  </div>
-</section>
-
-<section class="pad dark why" id="why">
-  <div class="wrap">
-    <p class="cap rv" style="color:var(--g2);margin:0 0 26px">04 / THE CHALLENGE</p>
-    <h2 class="h2 rv">Why Not <i>Gwangju?</i></h2>
-    <p class="kr rv">왜 광주에서는 안 된다고 생각하나요?</p>
-    <div class="lines">
-      <p class="rv" style="margin:0">서울이 아니어도 꿈꿀 수 있다. 지역에서도 성공할 수 있다.<br>전남광주에서도 세계를 무대로 활동할 수 있다.</p>
-      <p class="rv mute" style="margin:0">청년이 떠나는 지역에서 청년이 찾아오는 지역으로.<br>도전하기 좋은 지역. 창업하기 좋은 지역. 콘텐츠를 만들기 좋은 지역. 살고 싶은 지역.</p>
-      <p class="rv" style="margin:0;color:var(--g2)">청광은 그 가능성을 만들어간다.</p>
+    <div class="head"><h2 class="h2 rv">From Local <i>to Global.</i></h2><span class="sm mute rv">Projects</span></div>
+    <div class="projs">
+      <figure class="rv"><div class="ph"><img src="img/atta-b.jpg" alt="아따크루 2기 교육 현장" loading="lazy"></div>
+        <figcaption><b>K-Creator <i class="it">Atta Crew</i></b><p>AI 영상 · 콘텐츠 기획 · 퍼스널 브랜딩을 배우는 크리에이터 양성 프로젝트. 지금 2기가 함께합니다.</p></figcaption></figure>
+      <figure class="rv"><div class="ph pulse"><svg viewBox="0 0 640 220" aria-hidden="true"><path d="M0,110 L230,110 L250,110 L268,50 L290,175 L312,20 L334,155 L352,110 L640,110" fill="none" stroke="#E3C995" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+        <figcaption><b>Re:Born <i class="it">Local</i></b><p>지역의 숨은 자원을 발굴해 새로운 콘텐츠와 비즈니스로 되살리는 지역 심폐소생 프로젝트.</p></figcaption></figure>
     </div>
-    <a class="btn rv" href="#contact">LET'S CREATE TOGETHER</a>
   </div>
 </section>
 
-<section class="pad" id="founder">
+<section class="sec" id="founder" style="padding-top:0">
   <div class="wrap founder">
-    <div class="f-imgs">
-      <div class="zoom slides a rv" aria-label="이사장 캠페인 필름 컷 5장이 차례로 바뀝니다">
-        <img class="on" src="img/f1.jpg" alt="손전등을 들고 어둠 속을 걷는 김영성 이사장" data-cap="SCENE 01 · 어둠 속에서 길을 찾다">
-        <img src="img/f2.jpg" alt="빈 진열대 사이를 비추며 걷는 장면" loading="lazy" data-cap="SCENE 02 · 숨은 인재를 비추다">
-        <img src="img/f3.jpg" alt="깨진 유리문에 비친 이사장의 모습" loading="lazy" data-cap="SCENE 03 · 유리 너머, 지역의 오늘">
-        <img src="img/f4.jpg" alt="먼지 쌓인 시청 표지판을 닦는 손" loading="lazy" data-cap="SCENE 04 · 다시, 길을 닦다">
-                <img src="img/f6.jpg" alt="텅 빈 경기장 관중석에 선 이사장" loading="lazy" data-cap="SCENE 05 · 무대는 다시 채워진다">
-        <span class="slcap">SCENE 01 · 어둠 속에서 길을 찾다</span>
-        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-      </div>
-      <p class="film-note rv">THE SEARCH — 전남광주의 숨은 인재와 크리에이터를 찾아서</p>
+    <div class="rv">
+      <p class="sm" style="margin:0 0 34px;color:var(--g)">The Founder</p>
+      <p class="name">Kim <i class="it">Youngsung</i></p>
+      <p class="ko">김영성 · Founder &amp; Chairman</p>
     </div>
     <div class="rv">
-      <span class="cap mute">06 / THE FOUNDER</span>
-      <p class="fname">김영성</p>
-      <p class="ftitle">Founder &amp; Chairman — <span style="white-space:nowrap">Talent Hunter</span></p>
-      <p style="margin:-18px 0 30px;font:400 17px/1.7 'Noto Serif KR',serif">전남광주 곳곳에 숨은 인재와 크리에이터를 찾아내 빛을 비추는 사람.</p>
       <ul class="cv">
-        <li><span>Now</span>청년은광주 협동조합 이사장</li>
-        <li><span>CEO</span>해피라이트엔터테인먼트 대표 · 행사 디렉터</li>
-        <li><span>Professor</span>광주대학교 부트캠프단 문화콘텐츠AX PM교수</li>
-        <li><span>Crew</span>K-크리에이터 아따크루 운영</li>
-        <li><span>Stage</span>20년 이상 행사 MC · 무대 5,000회</li>
-        <li><span>Awards</span>전국 레크리에이션·팀빌딩 대회 수상 (2015 · 2020 · 2021 · 2022)</li>
+        <li>청년은광주 협동조합 이사장</li>
+        <li>광주대학교 부트캠프단 문화콘텐츠AX PM교수</li>
+        <li>해피라이트엔터테인먼트 대표 · 행사 디렉터</li>
+        <li>K-크리에이터 아따크루 운영</li>
+        <li>20년 이상 행사 MC · 무대 5,000회</li>
+        <li>전국 레크리에이션·팀빌딩 대회 수상 (2015 · 2020 · 2021 · 2022)</li>
       </ul>
-      <div class="honor">
-        <div class="zoom"><img src="img/plaque.jpg" alt="전남광주통합특별시장 표창패" loading="lazy"></div>
-        <div><span class="cap" style="color:var(--g)">HONOR · 2026</span><b>전남광주통합특별시장 표창</b><p>청렴실천 활동 유공 — (사)세계반부패전남광주총연합 행사국장 · 2026. 11. 27.</p></div>
-      </div>
+      <div class="honor"><div class="ph"><img src="img/plaque.jpg" alt="전남광주통합특별시장 표창패" loading="lazy"></div>
+        <p style="margin:0"><span class="sm" style="color:var(--g)">Honor · 2026</span><br>전남광주통합특별시장 표창 — 청렴실천 활동 유공<br><span class="mute">(사)세계반부패전남광주총연합 행사국장</span></p></div>
     </div>
   </div>
 </section>
 
-<section class="pad" style="padding-top:0">
-  <div class="wrap">
-    <p class="cap mute rv" style="margin:0 0 26px">THE BRAND LANGUAGE</p>
-    <div class="msgs">
-      <div class="msg rv"><span class="cap mute">THE BRAND</span><b>Local Roots, <i>Global Dreams.</i></b><span>지역에 뿌리를, 세계에 꿈을.</span></div>
-      <div class="msg rv"><span class="cap mute">THE MOVEMENT</span><b><i>Re:Born</i> Local.</b><span>지역에 다시, 심장이 뛴다.</span></div>
-      <div class="msg rv"><span class="cap mute">THE CHALLENGE</span><b>Why Not <i>Gwangju?</i></b><span>왜 광주에서는 안 된다고 생각하나요?</span></div>
-      <div class="msg rv"><span class="cap mute">THE FUTURE</span><b>Create the <i>Future.</i></b><span>콘텐츠로 미래를 창조하다.</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="pad dark" id="contact">
+<section class="sec" id="contact" style="padding-top:0">
   <div class="wrap contact">
-    <div class="rv">
-      <p class="cap" style="color:var(--g2);margin:0 0 22px">07 / CONTACT</p>
-      <h2 class="h2">Let's Create <i>Together.</i></h2>
-      <p style="font:400 clamp(19px,2vw,24px) 'Noto Serif KR',serif;margin:18px 0 0;color:#D8D1C4">함께 만드는 지역의 미래.</p>
-      <ul class="topics"><li>기업 및 기관 협업</li><li>AI 영상 제작 문의</li><li>크리에이터 교육 문의</li><li>지역자원 콘텐츠 공동제작</li><li>청년 창업 및 네트워킹</li><li>국내외 크리에이터 협업</li></ul>
-    </div>
-    <div class="rv">
-      <div class="way"><span class="lb">INSTAGRAM</span><a class="vl" href="https://www.instagram.com/gwangju.first/">@gwangju.first</a></div>
-      <div class="way"><span class="lb">E-MAIL</span><a class="vl" href="mailto:aura8848@gmail.com">aura8848@gmail.com</a><button type="button" data-copy="aura8848@gmail.com">COPY</button></div>
-      <div class="way"><span class="lb">KAKAOTALK ID</span><span class="vl">aura8848</span><button type="button" data-copy="aura8848">COPY</button></div>
-      <a class="btn" href="https://www.instagram.com/gwangju.first/">DM 문의하기</a>
+    <div class="rv"><h2 class="h2">Let's Create<br><i>Together.</i></h2><p class="mute" style="margin:24px 0 0">기업·기관 협업, AI 영상 제작, 크리에이터 교육,<br>지역 콘텐츠 공동제작 문의</p></div>
+    <div class="rv" style="align-self:end">
+      <div class="way"><span class="sm mute">Instagram</span><a class="v" href="https://www.instagram.com/gwangju.first/">@gwangju.first</a></div>
+      <div class="way"><span class="sm mute">E-mail</span><span class="v">aura8848@gmail.com</span><button type="button" data-copy="aura8848@gmail.com">COPY</button></div>
+      <div class="way"><span class="sm mute">KakaoTalk</span><span class="v">aura8848</span><button type="button" data-copy="aura8848">COPY</button></div>
     </div>
   </div>
 </section>
 
-<footer class="pad ending">
-  <svg class="emb rv" aria-hidden="true" style="color:var(--ink)"><use href="#sprout"/></svg>
+<footer class="end">
+  <svg class="emb rv" aria-hidden="true"><use href="#sprout"/></svg>
   <p class="big rv">CHEONGWANG</p>
   <p class="sl rv">Local Roots, Global Dreams.</p>
-  <p class="rv" style="font:400 19px 'Noto Serif KR',serif;margin:0">지역에 뿌리를, 세계에 꿈을.</p>
-  <p class="shine rv">청년이 빛나면, 광주가 빛난다.</p>
+  <p class="mute rv" style="margin:0">청년이 빛나면, 광주가 빛난다.</p>
   <div class="wrap">
-    <div class="foot"><span>청년은광주 협동조합 · 이사장 김영성</span><span>AI FILM &amp; CREATOR COOPERATIVE</span><span>전남광주통합특별시 · KOREA</span><span>© CHEONGWANG</span></div>
-    <p class="credits">Photo credits (Wikimedia Commons): Mudeungsan view — VaneTrz20, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Gwangju View — Dohuskor, Public domain. 일부 사진은 색감 보정·크롭되었습니다.</p>
+    <div class="foot sm mute"><span>청년은광주 협동조합</span><span>전남광주통합특별시 · Korea</span><span>© Cheongwang</span></div>
+    <p class="credits">Photo credit: Mudeungsan view — VaneTrz20, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (색감 보정).</p>
   </div>
 </footer>
 
 <script>{
-const bar=document.getElementById('top-bar');
-const onScroll=()=>bar.classList.toggle('solid',scrollY>innerHeight*.7);
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+const bar=document.getElementById('bar');
+const onS=()=>bar.classList.toggle('solid',scrollY>innerHeight*.6);
+addEventListener('scroll',onS,{passive:true});onS();
 
-const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.rv,.zoom').forEach((el,i)=>{if(el.classList.contains('rv'))el.style.transitionDelay=(i%3)*110+'ms';io.observe(el)});
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}},{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*140+'ms';io.observe(el)});
+setTimeout(()=>document.querySelectorAll('.hero .rv').forEach(el=>el.classList.add('on')),200);
 
-const dr=document.getElementById('drawer'),mb=document.getElementById('mbtn'),mc=document.getElementById('mclose');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sceneCap=document.getElementById('sceneCap');
+const swapText=(el,t)=>{el.style.opacity=0;setTimeout(()=>{el.textContent=t;el.style.opacity=1},500)};
+document.querySelectorAll('.slides').forEach((sl,j)=>{
+  const ims=[...sl.querySelectorAll('img')];if(ims.length<2)return;let k=0;
+  const cap=sl.querySelector('.cap');
+  setTimeout(()=>setInterval(()=>{
+    ims[k].classList.remove('on');k=(k+1)%ims.length;ims[k].classList.add('on');
+    if(cap&&ims[k].dataset.cap)swapText(cap,ims[k].dataset.cap);
+    if(sl.id==='filmSlides'&&sceneCap)swapText(sceneCap,ims[k].dataset.cap);
+  },reduce?7000:5200),j*1100);
+});
+
+const dr=document.getElementById('drawer'),mb=document.getElementById('mbtn');
 const setD=o=>{dr.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
-mb.addEventListener('click',()=>setD(true));mc.addEventListener('click',()=>setD(false));
+mb.addEventListener('click',()=>setD(true));
+document.getElementById('mclose').addEventListener('click',()=>setD(false));
 dr.addEventListener('click',e=>{if(e.target.tagName==='A')setD(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')setD(false)});
-
-const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('.slides').forEach((sl,j)=>{const ims=[...sl.querySelectorAll('img')],ds=[...sl.querySelectorAll('.dots i')];let k=0;
-  setTimeout(()=>setInterval(()=>{ims[k].classList.remove('on');ds[k]&&ds[k].classList.remove('on');k=(k+1)%ims.length;ims[k].classList.add('on');ds[k]&&ds[k].classList.add('on');const c=sl.querySelector('.slcap');if(c&&ims[k].dataset.cap)c.textContent=ims[k].dataset.cap},reduceM?6000:4200),j*1300);});
 
 for(const b of document.querySelectorAll('[data-copy]')){
   b.addEventListener('click',async()=>{const t=b.textContent;
