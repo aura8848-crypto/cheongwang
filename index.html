@@ -30,7 +30,7 @@ a{color:inherit;text-decoration:none}
 .rv{opacity:0;filter:blur(8px);transform:translateY(18px);transition:opacity 1.6s ease,filter 1.6s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
 .rv.on{opacity:1;filter:none;transform:none}
 .ph{position:relative;overflow:hidden;background:#151412}
-.ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.78) brightness(.9)}
+.ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) brightness(.97) contrast(1.04)}
 .ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(10,10,9,.55))}
 .slides img{position:absolute;inset:0;opacity:0;transform:scale(1.07);transition:opacity 2.2s ease,transform 9s ease-out}
 .slides img.on{opacity:1;transform:scale(1)}
@@ -199,7 +199,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--g);outline-offset:4
 @media(prefers-reduced-motion:reduce){.pair.on img{animation:none}}
 .pair.on{opacity:1}
 .pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pair .after{filter:saturate(.95) brightness(.95)}
+.pair .after{filter:none}
 .pair .before{-webkit-mask-image:radial-gradient(circle at var(--o,50% 55%),transparent var(--r,0%),#000 calc(var(--r,0%) + 6%));mask-image:radial-gradient(circle at var(--o,50% 55%),transparent var(--r,0%),#000 calc(var(--r,0%) + 6%))}
 .ba{position:absolute;z-index:3;top:clamp(70px,9vw,96px);right:clamp(20px,4vw,48px);padding:6px 12px;background:rgba(7,7,6,.55);border:1px solid rgba(238,232,220,.25);font:400 11px "Noto Sans KR";letter-spacing:.14em;color:#d8d1c4;transition:color .6s,border-color .6s}
 .ba.lit{color:#12110f;background:var(--g2);border-color:var(--g2)}
