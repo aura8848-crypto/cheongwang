@@ -166,11 +166,16 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--g);outline-offset:4
 @keyframes eq{0%,100%{height:3px}50%{height:11px}}
 @media(max-width:820px){.snd .t{display:none}.snd{position:fixed;right:18px;bottom:20px;z-index:35;width:46px;height:46px;justify-content:center;border-radius:50%!important;background:rgba(10,10,9,.72)!important;border:1px solid rgba(238,232,220,.18)!important;backdrop-filter:blur(6px);padding:0!important}}
 
-.film-ov{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:90px clamp(20px,4vw,48px) clamp(26px,4vw,44px);background:linear-gradient(transparent,rgba(7,7,6,.88) 55%)}
+.film-ov{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:120px clamp(20px,4vw,48px) clamp(26px,4vw,44px);background:linear-gradient(transparent,rgba(7,7,6,.9) 45%)}
 .film-ov .who{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
 .film-ov .who b{font:400 clamp(26px,3vw,38px)/1.1 "Bodoni Moda","Noto Sans KR",serif;color:var(--ink)}
 .film-ov .who span{font-size:13px;letter-spacing:.06em;color:#CFC8BA}
 .film-ov .scene{margin:14px 0 0;font:italic 400 16px "Bodoni Moda",serif;color:var(--g2)}
+
+.film-tag{position:absolute;z-index:3;top:clamp(70px,9vw,96px);left:clamp(20px,4vw,48px);padding:6px 12px;border:1px solid rgba(227,201,149,.55);color:var(--g2);font:400 10px "Noto Sans KR";letter-spacing:.26em;background:rgba(7,7,6,.45)}
+.film-ov .pill{display:inline-block;margin:0 0 16px;padding:5px 12px;border-radius:999px;background:var(--g2);color:#12110f;font:500 12px/1.4 "Noto Sans KR";letter-spacing:.04em}
+.film-ov .story{margin:12px 0 0;font:400 clamp(15px,1.5vw,17px)/1.6 "Noto Sans KR";color:var(--ink)}
+.film-ov .scene{font-size:15px;opacity:.95}
 </style>
 </head>
 <body>
@@ -259,9 +264,12 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--g);outline-offset:4
     <img src="img/f3.jpg" alt="깨진 유리에 비친 모습" loading="lazy" data-cap="Scene 03 — 유리 너머, 지역의 오늘">
     <img src="img/f4.jpg" alt="시청 표지판을 닦는 손" loading="lazy" data-cap="Scene 04 — 전남광주통합특별시청 앞, 다시 길을 닦다">
     <img src="img/f6.jpg" alt="빈 경기장에 선 이사장" loading="lazy" data-cap="Scene 05 — 무대는 다시 채워진다">
+    <span class="film-tag">AI CAMPAIGN FILM</span>
     <div class="film-ov">
-      <p class="sm" style="margin:0 0 14px;color:var(--g2)">The Search · Starring</p>
+      <p class="pill">AI로 만든 청광 캠페인 필름</p>
+      <p class="sm" style="margin:0 0 10px;color:var(--g2)">The Search · Starring</p>
       <p class="who"><b>김영성</b><span>청광 이사장 · AI강사영성쌤 · 유튜버 광주일번인싸영감</span></p>
+      <p class="story">어둠이 내려앉은 지역에서, 숨은 문화와 인재를 찾아 나선 한 사람의 이야기</p>
       <p class="scene" id="sceneCap">Scene 01 — 어둠 속에서 길을 찾다</p>
     </div>
   </div>
