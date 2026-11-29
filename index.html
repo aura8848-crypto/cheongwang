@@ -387,6 +387,7 @@ document.querySelectorAll('.slides').forEach((sl,j)=>{
 const snd=document.getElementById('snd');let AC=null,master=null,timers=[];
 function makeVerb(ctx){const len=Math.floor(ctx.sampleRate*2.4),b=ctx.createBuffer(2,len,ctx.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}const v=ctx.createConvolver();v.buffer=b;return v}
 function startMusic(){
+  window.__musicOn=true;
   if(AC){AC.resume();return}
   AC=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});
   const lim=AC.createDynamicsCompressor();lim.threshold.value=-14;lim.knee.value=10;lim.ratio.value=8;lim.attack.value=.01;lim.release.value=.4;lim.connect(AC.destination);
@@ -397,17 +398,17 @@ function startMusic(){
   const chords=[[45,52,55,59,64],[41,48,52,55,60],[48,55,59,62,67],[43,50,55,57,62]];
   const hz=m=>440*Math.pow(2,(m-69)/12);
   let ci=0;
-  const playChord=()=>{const t=AC.currentTime,dur=10;
+  const playChord=()=>{const t=AC.currentTime,dur=10;window.__meteor&&window.__meteor('c',.75);
     chords[ci%chords.length].forEach((m,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=hz(m);
       g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(i<2?.032:.016,t+3.5);g.gain.setTargetAtTime(0.0001,t+dur-1,1.2);o.connect(g);g.connect(lp);o.start(t);o.stop(t+dur+6)});ci++};
   const pent=[69,72,74,76,79,81,84];
-  const bell=()=>{const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=hz(pent[Math.floor(Math.random()*pent.length)]);
+  const bell=()=>{window.__meteor&&window.__meteor(Math.random()<.5?'l':'r',.4);const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=hz(pent[Math.floor(Math.random()*pent.length)]);
     g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.022,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+3.2);o.connect(g);g.connect(verb);g.connect(master);o.start(t);o.stop(t+3.4)};
   playChord();timers.push(setInterval(playChord,8000));
   timers.push(setInterval(()=>{if(Math.random()<.45)bell()},2600));
   master.gain.setValueAtTime(0,AC.currentTime);master.gain.linearRampToValueAtTime(.75,AC.currentTime+4);
 }
-function stopMusic(){if(!AC)return;const ctx=AC,m=master;const n=ctx.currentTime;m.gain.cancelScheduledValues(n);m.gain.setValueAtTime(m.gain.value,n);m.gain.setTargetAtTime(0,n,.35);timers.forEach(clearInterval);timers=[];setTimeout(()=>{ctx.suspend().then(()=>ctx.close()).catch(()=>{})},2600);AC=null}
+function stopMusic(){window.__musicOn=false;if(!AC)return;const ctx=AC,m=master;const n=ctx.currentTime;m.gain.cancelScheduledValues(n);m.gain.setValueAtTime(m.gain.value,n);m.gain.setTargetAtTime(0,n,.35);timers.forEach(clearInterval);timers=[];setTimeout(()=>{ctx.suspend().then(()=>ctx.close()).catch(()=>{})},2600);AC=null}
 snd.addEventListener('click',()=>{const on=!snd.classList.contains('on');
   try{on?startMusic():stopMusic()}catch(e){return}
   snd.classList.toggle('on',on);snd.setAttribute('aria-pressed',on);snd.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 켜기')});
@@ -425,33 +426,35 @@ const clean=()=>['pointerdown','touchend','keydown'].forEach(t=>removeEventListe
 
 
 
-/* 히어로 별똥별: 하나 → 둘 → 셋 → 좌우에서 와장창 → 이후 가끔씩 */
-(()=>{const cv=document.getElementById('stars');if(!cv||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const cx=cv.getContext('2d');let W=0,H=0,dpr=1,list=[],run=true,last=0;
+/* 히어로 별똥별: 보일 듯 말 듯 하나… 둘… 셋… 넷… 천천히. 음악이 켜지면 화음·종소리에 맞춰 떨어짐 */
+(()=>{const cv=document.getElementById('stars');if(!cv||matchMedia('(prefers-reduced-motion: reduce)').matches){window.__meteor=()=>{};return}
+  const cx=cv.getContext('2d');let W=0,H=0,dpr=1,list=[],run=true,last=0,born=performance.now();
   const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
   new ResizeObserver(size).observe(cv);size();
-  const add=(kind)=>{let x,y,a,sp=W*0.0011+0.55,len=W*.18+80,life=1;
-    if(kind==='c'){x=W*(.3+Math.random()*.4);y=-40;a=Math.PI/2+(Math.random()-.5)*.3;sp=.38+H*.00018;len=H*.22+60}
-    else if(kind==='l'){x=-60+Math.random()*W*.45;y=-60+Math.random()*H*.2;a=Math.PI*(.22+Math.random()*.1)}
-    else{x=W+60-Math.random()*W*.45;y=-60+Math.random()*H*.2;a=Math.PI*(.78-Math.random()*.1)}
-    list.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,len:len*(.7+Math.random()*.5),w:kind==='c'?2.2:1+Math.random()*.9,t:0,max:kind==='c'?2400:1400+Math.random()*900,hue:Math.random()<.55?'227,201,149':'238,232,220'})};
+  const add=(kind='c',power=1)=>{if(!run)return;let x,y,a;
+    if(kind==='c'){x=W*(.25+Math.random()*.5);y=-30;a=Math.PI/2+(Math.random()-.5)*.22}
+    else if(kind==='l'){x=-40+Math.random()*W*.4;y=-40+Math.random()*H*.15;a=Math.PI*(.3+Math.random()*.08)}
+    else{x=W+40-Math.random()*W*.4;y=-40+Math.random()*H*.15;a=Math.PI*(.7-Math.random()*.08)}
+    const sp=.12+H*.00009;
+    list.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,len:H*.2+50,w:1.1+power*.7,t:0,max:4200+Math.random()*1600,p:Math.min(1,power),hue:Math.random()<.6?'227,201,149':'238,232,220'})};
+  window.__meteor=add;
+  /* 처음 시퀀스: 하나(아주 희미) → 둘 → 셋 → 넷, 점점 또렷하게 */
   const T=(ms,f)=>setTimeout(f,ms);
-  T(700,()=>add('c'));
-  T(1900,()=>{add('c');T(260,()=>add('c'))});
-  T(3200,()=>{add('c');T(220,()=>add('l'));T(420,()=>add('r'))});
-  T(4500,()=>{for(let i=0;i<22;i++)T(i*70+Math.random()*90,()=>add(i%2?'l':'r'))});
-  T(7200,function loop(){const n=Math.random()<.35?2:1;for(let i=0;i<n;i++)T(i*260,()=>add(['c','l','r'][Math.floor(Math.random()*3)]));T(2600+Math.random()*3200,loop)});
+  const seq=[[1500,[['c',.22]]],[6000,[['c',.35],['l',.3]]],[11000,[['r',.45],['c',.5],['l',.45]]],[16500,[['l',.6],['c',.7],['r',.6],['c',.65]]]];
+  seq.forEach(([ms,arr])=>T(ms,()=>arr.forEach(([k,p],i)=>T(i*1400,()=>add(k,p)))));
+  /* 그 후: 음악이 꺼져 있으면 가끔 하나씩, 켜져 있으면 음악이 신호를 줌 */
+  T(24000,function idle(){if(!window.__musicOn)add(['c','l','r'][Math.floor(Math.random()*3)],.45+Math.random()*.3);T(5000+Math.random()*5000,idle)});
   const io2=new IntersectionObserver(e=>{run=e[0].isIntersecting},{threshold:0});io2.observe(cv);
   const draw=(now)=>{const dt=Math.min(40,now-(last||now));last=now;
     if(run&&!document.hidden){cx.clearRect(0,0,W,H);
       list=list.filter(m=>m.t<m.max);
       for(const m of list){m.t+=dt;m.x+=m.vx*dt;m.y+=m.vy*dt;
-        const k=m.t/m.max,alpha=k<.12?k/.12:Math.max(0,1-(k-.12)/.88);
-        const tx=m.x-m.vx/Math.hypot(m.vx,m.vy)*m.len,ty=m.y-m.vy/Math.hypot(m.vx,m.vy)*m.len;
-        const g=cx.createLinearGradient(m.x,m.y,tx,ty);g.addColorStop(0,`rgba(${m.hue},${.95*alpha})`);g.addColorStop(.25,`rgba(${m.hue},${.35*alpha})`);g.addColorStop(1,`rgba(${m.hue},0)`);
+        const k=m.t/m.max,fade=k<.25?k/.25:Math.max(0,1-(k-.25)/.75),alpha=fade*m.p;
+        const n=Math.hypot(m.vx,m.vy),tx=m.x-m.vx/n*m.len,ty=m.y-m.vy/n*m.len;
+        const g=cx.createLinearGradient(m.x,m.y,tx,ty);g.addColorStop(0,`rgba(${m.hue},${.9*alpha})`);g.addColorStop(.3,`rgba(${m.hue},${.28*alpha})`);g.addColorStop(1,`rgba(${m.hue},0)`);
         cx.strokeStyle=g;cx.lineWidth=m.w;cx.lineCap='round';cx.beginPath();cx.moveTo(m.x,m.y);cx.lineTo(tx,ty);cx.stroke();
-        const r=cx.createRadialGradient(m.x,m.y,0,m.x,m.y,m.w*6);r.addColorStop(0,`rgba(255,246,225,${alpha})`);r.addColorStop(1,'rgba(255,246,225,0)');
-        cx.fillStyle=r;cx.beginPath();cx.arc(m.x,m.y,m.w*6,0,Math.PI*2);cx.fill()}}
+        const r=cx.createRadialGradient(m.x,m.y,0,m.x,m.y,m.w*7);r.addColorStop(0,`rgba(255,246,225,${.85*alpha})`);r.addColorStop(1,'rgba(255,246,225,0)');
+        cx.fillStyle=r;cx.beginPath();cx.arc(m.x,m.y,m.w*7,0,Math.PI*2);cx.fill()}}
     requestAnimationFrame(draw)};
   requestAnimationFrame(draw);
 })();
