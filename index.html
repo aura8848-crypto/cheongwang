@@ -7,7 +7,7 @@
 <meta name="description" content="Local Roots, Global Dreams. AI 영상과 크리에이터로, 생기가 넘치는 전남광주. 청년은광주 협동조합(청광).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 파리·뉴욕 패션 하우스의 캠페인 룩북 — 말은 적게, 사진은 크게, 확신은 단단하게
    IDEA: 시즌 컬렉션처럼 넘겨 보는 'COLLECTION 01 — RE:BORN LOCAL'. 지역이 모델, 청년이 디자이너
@@ -17,15 +17,15 @@
 :root{color-scheme:light dark;--blk:#0B0B0A;--ivo:#F3EEE5;--ivo2:#E9E2D6;--ink:#141310;--mute:#6E675C;--g:#B8924F;--g2:#D9B979;--hair:rgba(20,19,16,.16);--hairD:rgba(243,238,229,.16)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--ivo);color:var(--ink);font:300 16.5px/1.95 "Noto Serif KR","Cormorant Garamond",serif;letter-spacing:.01em;overflow-x:clip}
+body{margin:0;background:var(--ivo);color:var(--ink);font:16.5px/1.8 "Noto Sans KR",system-ui,sans-serif;font-weight:300;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
 .dark{background:var(--blk);color:var(--ivo)}
 .dark .mute{color:#A49C8E}
 .mute{color:var(--mute)}
-.pad{padding:clamp(110px,14vw,220px) max(6vw,22px)}
+.pad{padding:clamp(80px,11vw,160px) max(4.5vw,20px)}
 .wrap{max-width:1320px;margin:0 auto}
-.cap{font:500 14px/1.4 "Cormorant Garamond",serif;letter-spacing:.26em;text-transform:uppercase}
+.cap{font:500 12.5px/1.4 "Noto Sans KR",sans-serif;letter-spacing:.18em}
 .serif-it{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400}
 .rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .rv.on{opacity:1;transform:none}
@@ -39,7 +39,7 @@ header.top{position:fixed;inset:0 0 auto;z-index:30;display:grid;grid-template-c
 header.top.solid{background:rgba(243,238,229,.94);backdrop-filter:blur(10px);color:var(--ink);padding-block:12px;border-bottom:1px solid var(--hair)}
 .mast{font:500 clamp(18px,2.2vw,26px)/1 "Bodoni Moda",serif;letter-spacing:.34em;padding-left:.34em;text-decoration:none;text-align:center}
 .hl{display:flex;gap:28px}.hr{display:flex;gap:28px;justify-content:flex-end}
-.hl a,.hr a,.hl button{font:500 13.5px/1 "Cormorant Garamond",serif;letter-spacing:.24em;text-decoration:none;background:none;border:0;color:inherit;cursor:pointer;padding:12px 0}
+.hl a,.hr a,.hl button{font:500 12px/1 "Noto Sans KR",sans-serif;letter-spacing:.2em;text-decoration:none;background:none;border:0;color:inherit;cursor:pointer;padding:12px 0}
 .hl a:hover,.hr a:hover{opacity:.6}
 #mbtn{display:none}
 @media(max-width:860px){.hl a{display:none}#mbtn{display:block}.hr a:not(.keep){display:none}}
@@ -47,7 +47,7 @@ header.top.solid{background:rgba(243,238,229,.94);backdrop-filter:blur(10px);col
 .drawer.open{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.7,0,.2,1)}
 .drawer a{font:400 clamp(30px,7vw,54px)/1.4 "Bodoni Moda",serif;text-decoration:none}
 .drawer a:hover{color:var(--g2)}
-.drawer .x{position:absolute;top:18px;right:max(4.5vw,20px);background:none;border:0;color:var(--ivo);font:500 14px "Cormorant Garamond",serif;letter-spacing:.24em;padding:12px 0;cursor:pointer}
+.drawer .x{position:absolute;top:18px;right:max(4.5vw,20px);background:none;border:0;color:var(--ivo);font:500 12px "Noto Sans KR";letter-spacing:.2em;padding:12px 0;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:4px}
 
 /* hero */
@@ -63,13 +63,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:4
 
 /* manifesto */
 .manifesto{text-align:center}
-.manifesto .q{font:400 clamp(38px,6.4vw,88px)/1.3 "Noto Serif KR",serif;margin:0;letter-spacing:-.01em}
+.manifesto .q{font:600 clamp(38px,6.6vw,92px)/1.22 "Noto Serif KR",serif;margin:0;letter-spacing:-.02em}
 .manifesto .q span{color:var(--g)}
 .creed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(56px,8vw,100px) auto 0;max-width:1000px;border-top:1px solid var(--hair)}
 .creed div{padding:28px 18px;border-right:1px solid var(--hair)}.creed div:last-child{border:0}
-.creed small{display:block;font:italic 500 19px "Cormorant Garamond",serif;color:var(--g);margin-bottom:10px}
-.creed b{font:400 clamp(17px,1.8vw,21px)/1.6 "Noto Serif KR",serif}
-.manifesto p.body{max-width:620px;margin:64px auto 0;font-style:italic;line-height:2.05}
+.creed small{display:block;font:italic 400 15px "Bodoni Moda",serif;color:var(--g);margin-bottom:8px}
+.creed b{font:600 clamp(17px,1.8vw,21px)/1.5 "Noto Serif KR",serif}
+.manifesto p.body{max-width:640px;margin:44px auto 0}
 @media(max-width:640px){.creed{grid-template-columns:minmax(0,1fr)}.creed div{border-right:0;border-bottom:1px solid var(--hair)}}
 
 /* lookbook */
@@ -77,20 +77,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:4
 .h2{font:400 clamp(42px,6.4vw,96px)/1 "Bodoni Moda",serif;margin:0;letter-spacing:-.015em}
 .h2 i{font-style:italic}
 .dark .h2 i{color:var(--g2)}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.4vw,36px);row-gap:clamp(60px,7vw,110px)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,28px);row-gap:clamp(40px,5vw,70px)}
 .look figure{margin:0}
 .look .zoom{background:#ddd}
 .look figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:14px;align-items:baseline}
-.look figcaption b{font:400 18px/1.4 "Noto Serif KR",serif;letter-spacing:.02em}
-.look figcaption span{font:italic 500 16px "Cormorant Garamond",serif;color:var(--mute);white-space:nowrap}
-.look p{margin:6px 0 0;font:italic 400 15px/1.7 "Noto Serif KR",serif;color:var(--mute)}
+.look figcaption b{font:600 16.5px/1.4 "Noto Serif KR",serif}
+.look figcaption span{font:italic 400 14px "Bodoni Moda",serif;color:var(--mute);white-space:nowrap}
+.look p{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
 .l1{grid-column:1/span 5}.l1 .zoom{aspect-ratio:4/5}
-.slides img{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease,transform 7s ease-out!important;transform:scale(1.1)!important}
-.slides img.on{opacity:1;transform:scale(1)!important}
-.dots{position:absolute;z-index:2;left:16px;bottom:14px;display:flex;gap:6px}
-.dots i{width:22px;height:2px;background:rgba(255,255,255,.45);transition:background .4s}
-.dots i.on{background:#fff}
-.slcap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:50px 18px 32px;background:linear-gradient(transparent,rgba(11,11,10,.75));color:#F3EEE5;font:italic 400 15px/1.4 "Noto Serif KR",serif;letter-spacing:.02em;transition:opacity .5s}
 .l2{grid-column:7/span 6;margin-top:clamp(60px,10vw,160px)}.l2 .zoom{aspect-ratio:16/10}
 .l3{grid-column:2/span 4}.l3 .zoom{aspect-ratio:1/1}
 .l4{grid-column:7/span 6}.l4 .zoom{aspect-ratio:3/2}
@@ -110,12 +104,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:4
 
 /* index of labs */
 .index{border-top:1px solid var(--hairD);margin-top:clamp(40px,6vw,70px)}
-.row{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.3fr);gap:28px;padding:42px 0;border-bottom:1px solid var(--hairD);align-items:baseline;transition:padding .4s,background .4s}
+.row{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:30px 0;border-bottom:1px solid var(--hairD);align-items:baseline;transition:padding .4s,background .4s}
 .row:hover{padding-left:14px;background:rgba(243,238,229,.03)}
 .row .n{font:italic 400 26px "Bodoni Moda",serif;color:var(--g2)}
-.row h3{font:400 clamp(19px,1.9vw,24px)/1.3 "Bodoni Moda",serif;letter-spacing:.06em;margin:0}
+.row h3{font:500 clamp(17px,1.7vw,21px)/1.3 "Bodoni Moda",serif;letter-spacing:.1em;margin:0}
 .row .t{font:400 17px/1.5 "Noto Serif KR",serif;color:var(--g2)}
-.row ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;color:#A49C8E;font-size:15px}
+.row ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;color:#A49C8E;font-size:14.5px}
 @media(max-width:900px){.row{grid-template-columns:50px minmax(0,1fr)}.row .t,.row ul{grid-column:2}}
 
 /* projects */
@@ -135,7 +129,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:4
 .why .h2{font-size:clamp(54px,10vw,150px)}
 .why .kr{font:400 clamp(20px,2.4vw,28px) "Noto Serif KR",serif;color:var(--g2);margin:22px 0 0}
 .why .lines{max-width:760px;margin:54px auto 0;display:grid;gap:18px;font:400 clamp(17px,1.9vw,21px)/1.7 "Noto Serif KR",serif}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 40px;font:italic 500 18px "Cormorant Garamond",serif;letter-spacing:.06em;text-decoration:none;border:1px solid currentColor;transition:background .3s,color .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;font:500 13px "Noto Sans KR";letter-spacing:.2em;text-decoration:none;border:1px solid currentColor;transition:background .3s,color .3s}
 .dark .btn:hover{background:var(--ivo);color:var(--blk)}
 .btn.fill{background:var(--blk);color:var(--ivo);border-color:var(--blk)}.btn.fill:hover{background:var(--g);border-color:var(--g)}
 .why .btn{margin-top:54px}
@@ -144,16 +138,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:4
 .founder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px)}
 .f-imgs{display:block}
 .f-imgs .a{aspect-ratio:2/3;background:#111}
-.film-note{margin:16px 0 0;font:italic 400 16px 'Bodoni Moda',serif;color:var(--mute)}
+.film-note{margin:14px 0 0;font:italic 400 15px 'Bodoni Moda',serif;color:var(--mute)}
 .f-imgs .zoom{background:#ccc}
-.fname{font:400 clamp(42px,5vw,66px)/1 "Noto Serif KR",serif;margin:14px 0 8px}
+.fname{font:600 clamp(40px,5vw,64px)/1 "Noto Serif KR",serif;margin:14px 0 8px}
 .ftitle{font:italic 400 20px "Bodoni Moda",serif;color:var(--g);margin:0 0 34px}
 .cv{list-style:none;padding:0;margin:0;border-top:1px solid var(--hair)}
-.cv li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:19px 0;border-bottom:1px solid var(--hair);font-size:15.5px}
-.cv li span{font:italic 500 18px "Cormorant Garamond",serif;color:var(--g)}
+.cv li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid var(--hair);font-size:15.5px}
+.cv li span{font:italic 400 15px "Bodoni Moda",serif;color:var(--g)}
 .honor{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center;margin-top:34px;padding:20px;background:var(--ivo2)}
 .honor .zoom{aspect-ratio:3/4}
-.honor b{font:400 17px/1.5 "Noto Serif KR",serif;display:block}
+.honor b{font:600 16px/1.5 "Noto Serif KR",serif;display:block}
 .honor p{margin:6px 0 0;font-size:14px;color:var(--mute)}
 @media(max-width:860px){.founder{grid-template-columns:minmax(0,1fr)}}
 
@@ -170,10 +164,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:4
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px)}
 .topics{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;padding:0;list-style:none}
-.topics li{border:1px solid var(--hairD);padding:7px 18px;font:italic 400 15px "Noto Serif KR",serif}
+.topics li{border:1px solid var(--hairD);padding:6px 16px;font-size:14px}
 .way{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid var(--hairD)}
 .way:first-child{border-top:1px solid var(--hairD)}
-.way .lb{width:9em;font:italic 500 16px "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--g2)}
+.way .lb{width:8.5em;font:500 11.5px "Noto Sans KR";letter-spacing:.2em;color:var(--g2)}
 .way .vl{flex:1;font:400 clamp(18px,2vw,24px) "Bodoni Moda",serif;text-decoration:none;overflow-wrap:anywhere}
 .way .vl:hover{color:var(--g2)}
 .way button{min-height:44px;padding:0 18px;background:none;border:1px solid var(--hairD);color:var(--ivo);font:inherit;font-size:13px;cursor:pointer}
@@ -186,10 +180,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:4
 .ending .emb{width:70px;margin:0 auto 34px}
 .big{font:400 clamp(36px,10.2vw,196px)/.9 "Bodoni Moda",serif;letter-spacing:.02em;margin:0;white-space:nowrap}
 .ending .sl{font:italic 400 clamp(22px,2.8vw,34px) "Bodoni Moda",serif;margin:30px 0 6px}
-.ending .shine{font:400 clamp(19px,2.2vw,25px) "Noto Serif KR",serif;color:var(--g);margin:30px 0 0}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 30px;margin-top:100px;padding-top:26px;border-top:1px solid var(--hair);font:italic 400 14px "Cormorant Garamond","Noto Serif KR",serif;color:var(--mute);text-align:left}
+.ending .shine{font:600 clamp(19px,2.2vw,25px) "Noto Serif KR",serif;color:var(--g);margin:30px 0 0}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 30px;margin-top:80px;padding-top:24px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--mute);text-align:left}
 .credits{margin-top:18px;font-size:11.5px;line-height:1.7;color:#8f887c;text-align:left}
 .credits a{color:inherit}
+.slides img{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease,transform 7s ease-out!important;transform:scale(1.1)!important}
+.slides img.on{opacity:1;transform:scale(1)!important}
+.dots{position:absolute;z-index:2;left:16px;bottom:14px;display:flex;gap:6px}
+.dots i{width:22px;height:2px;background:rgba(255,255,255,.45);transition:background .4s}
+.dots i.on{background:#fff}
+.slcap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:44px 16px 30px;background:linear-gradient(transparent,rgba(11,11,10,.75));color:#F3EEE5;font:500 14px/1.4 "Noto Serif KR",serif}
+@media(max-width:600px){.mast{letter-spacing:.2em;padding-left:.2em;font-size:17px}.hl a,.hr a,.hl button{letter-spacing:.14em}header.top{gap:8px}}
 </style>
 </head>
 <body>
