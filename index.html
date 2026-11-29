@@ -130,6 +130,10 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--g);outline-offset:4
 .founder .name{margin:0;font:400 clamp(40px,5vw,72px)/1 "Bodoni Moda",serif}
 .founder .name i{color:var(--g2)}
 .founder .ko{margin:16px 0 0;color:var(--mute)}
+.portrait{margin:44px 0 0;max-width:440px;position:relative}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;display:block}
+.portrait::after{content:"";position:absolute;inset:0 0 auto;aspect-ratio:4/5;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(201,166,107,.35);background:linear-gradient(180deg,transparent 70%,rgba(10,10,9,.5))}
+.portrait figcaption{margin-top:14px;color:var(--g)}
 .cv{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
 .cv li{padding:16px 0;border-bottom:1px solid var(--hair)}
 .honor{display:flex;gap:22px;align-items:center;margin-top:44px}
@@ -381,6 +385,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--g);outline-offset:4
       <p class="sm" style="margin:0 0 34px;color:var(--g)">The Founder</p>
       <p class="name">Kim <i class="it">Youngsung</i></p>
       <p class="ko">김영성 · Founder &amp; Chairman</p>
+      <figure class="portrait"><img src="img/founder.jpg" alt="청광 이사장 김영성" loading="lazy"><figcaption class="sm">AI강사영성쌤 · 광주일번 인싸영감</figcaption></figure>
     </div>
     <div class="rv">
       <ul class="cv">
